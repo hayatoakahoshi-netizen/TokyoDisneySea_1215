@@ -42,35 +42,73 @@
     letter-spacing: 0.06em;
   }
 
-  /* 画面上部に固定される進捗バー */
-  .progress-sticky {
+  /* 画面上部に固定されるナビゲーション＆進捗バー */
+  .top-sticky {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(10, 17, 34, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(229, 193, 88, 0.25);
-    padding: 10px 18px;
+    background: rgba(10, 17, 34, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(229, 193, 88, 0.28);
+    padding: 10px 14px 10px;
   }
 
-  .progress-inner {
+  .top-inner {
     max-width: 540px;
     margin: 0 auto;
+  }
+
+  /* 4タブ切り替えバー */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+
+  .nav-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(229, 193, 88, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+    color: #d1d5db;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-tab span.tab-icon {
+    font-size: 15px;
+    line-height: 1.1;
+  }
+
+  .nav-tab.active {
+    background: linear-gradient(135deg, #f5e1a4 0%, #e5c158 100%);
+    color: #0a1122;
+    border-color: #f5e1a4;
+    box-shadow: 0 2px 10px rgba(229, 193, 88, 0.35);
   }
 
   .progress-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--gold-light);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .progress-track {
     width: 100%;
-    height: 6px;
+    height: 5px;
     background: rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     overflow: hidden;
@@ -86,7 +124,7 @@
 
   header.hero {
     position: relative;
-    padding: 44px 20px 38px;
+    padding: 36px 20px 32px;
     text-align: center;
     background: radial-gradient(circle at 50% 0%, #1e3a73 0%, #0e1933 55%, var(--bg-navy) 100%);
     border-bottom: 1px solid var(--card-border);
@@ -102,11 +140,11 @@
     color: var(--gold-light);
     border: 1px solid var(--gold);
     background: rgba(229, 193, 88, 0.1);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   header.hero h1 {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 600;
     color: var(--gold);
     line-height: 1.2;
@@ -123,7 +161,7 @@
     display: flex;
     justify-content: center;
     gap: 12px;
-    margin-top: 20px;
+    margin-top: 16px;
     font-size: 12px;
     color: var(--gold-light);
   }
@@ -141,12 +179,27 @@
     padding: 0 18px;
   }
 
+  /* タブページの表示制御 */
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .intro-box {
     background: linear-gradient(145deg, rgba(29, 53, 102, 0.45), rgba(17, 27, 51, 0.85));
     border: 1px solid var(--card-border);
     border-radius: 14px;
-    padding: 18px;
-    margin-top: 24px;
+    padding: 16px 18px;
+    margin-top: 22px;
     font-size: 13px;
     color: #e5e7eb;
   }
@@ -156,7 +209,7 @@
   }
 
   .section-title {
-    margin: 32px 0 16px;
+    margin: 28px 0 14px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -253,7 +306,7 @@
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     transition: all 0.25s ease;
     overflow: hidden;
@@ -279,7 +332,6 @@
     box-shadow: 0 0 20px rgba(229, 193, 88, 0.18);
   }
 
-  /* 完了時に右上に出るスタンプ風バッジ */
   .done-stamp {
     display: none;
     font-size: 10.5px;
@@ -307,6 +359,7 @@
     align-items: center;
     margin-bottom: 8px;
     gap: 6px;
+    flex-wrap: wrap;
   }
 
   .header-right {
@@ -335,7 +388,7 @@
     font-size: 16px;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     line-height: 1.4;
   }
 
@@ -365,6 +418,10 @@
     margin-bottom: 14px;
   }
 
+  .photo-tip.no-margin {
+    margin-bottom: 0;
+  }
+
   .photo-tip-label {
     display: block;
     font-size: 11px;
@@ -373,7 +430,40 @@
     margin-bottom: 2px;
   }
 
-  /* 撮影完了ボタン（押す前） */
+  /* 情報カード（グルメ・トイレ・ショップ用） */
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  }
+
+  .info-card .spot-title {
+    margin-bottom: 8px;
+  }
+
+  .info-desc {
+    font-size: 13px;
+    color: #e5e7eb;
+    margin-bottom: 10px;
+  }
+
+  .location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold-light);
+    background: rgba(229, 193, 88, 0.12);
+    border: 1px solid rgba(229, 193, 88, 0.35);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* 撮影完了ボタン */
   .check-btn {
     display: flex;
     align-items: center;
@@ -395,7 +485,6 @@
     transform: scale(0.97);
   }
 
-  /* 撮影完了ボタン（押した後：ゴールド塗りつぶし＋黒文字で劇的に変化） */
   .spot-card.checked .check-btn {
     background: linear-gradient(135deg, #f5e1a4 0%, #e5c158 100%);
     color: #0a1122;
@@ -433,9 +522,28 @@
 </head>
 <body>
 
-<!-- 上部固定の撮影進捗バー -->
-<div class="progress-sticky">
-  <div class="progress-inner">
+<!-- 上部固定のタブ切り替えバー＆撮影進捗バー -->
+<div class="top-sticky">
+  <div class="top-inner">
+    <nav class="nav-tabs" aria-label="ページ切り替え">
+      <button type="button" class="nav-tab active" data-target="tab-route" onclick="switchTab('tab-route')">
+        <span class="tab-icon">📸</span>
+        <span>ルート</span>
+      </button>
+      <button type="button" class="nav-tab" data-target="tab-food" onclick="switchTab('tab-food')">
+        <span class="tab-icon">🍿</span>
+        <span>食べ物</span>
+      </button>
+      <button type="button" class="nav-tab" data-target="tab-restroom" onclick="switchTab('tab-restroom')">
+        <span class="tab-icon">🚻</span>
+        <span>トイレ</span>
+      </button>
+      <button type="button" class="nav-tab" data-target="tab-shop" onclick="switchTab('tab-shop')">
+        <span class="tab-icon">🛍️</span>
+        <span>グッズ</span>
+      </button>
+    </nav>
+
     <div class="progress-header">
       <span id="progressLabel">📸 PHOTO MISSION PROGRESS</span>
       <span id="progressCount">0 / 6 完了</span>
@@ -457,171 +565,381 @@
 </header>
 
 <div class="container">
-  <div class="intro-box">
-    <strong>✨ 今夜のコンセプト：</strong><br>
-    25周年テーマカラー「ジュビリーブルー」とクリスマスイルミネーションが重なる今年だけの特別な夜。移動ロスをなくし、<strong>光の綺麗なスポット＆映えグルメ</strong>を効率よく巡るゴールデンルートです！
+
+  <!-- ==================== タブ1：ルート・撮影 ==================== -->
+  <div id="tab-route" class="tab-panel active">
+    <div class="intro-box">
+      <strong>✨ 今夜のコンセプト：</strong><br>
+      25周年テーマカラー「ジュビリーブルー」とクリスマスイルミネーションが重なる今年だけの特別な夜。移動ロスをなくし、<strong>光の綺麗なスポット＆映えグルメ</strong>を効率よく巡るゴールデンルートです！
+    </div>
+
+    <div class="section-title">
+      <h2 class="en-serif">PARK ROUTE MAP</h2>
+    </div>
+
+    <div class="map-card">
+      <div class="map-caption">
+        <span>🗺️ パーク全体ルート（時計回り）</span>
+        <span class="route-flow">① → ② → ③ → ④ → ⑤ → ⑥</span>
+      </div>
+      <div class="map-img-wrap">
+        <img src="IMG_0939.jpeg" alt="東京ディズニーシー ナイトフォト全体ルートマップ">
+      </div>
+      <div class="map-legend">
+        <span>🟡 <strong>17:00〜20:15 撮影ルート</strong>（エントランスから左側・豪華客船方面へ時計回り）</span>
+        <span>🔵 <strong>20:15〜 フィナーレ</strong>（ハーバーへ戻り環境演出＆花火鑑賞）</span>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2 class="en-serif">TIMELINE & SPOTS</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="spot-card" id="spot-1">
+        <div class="card-header">
+          <span class="time-tag">17:00 - 17:25</span>
+          <div class="header-right">
+            <span class="done-stamp">✓ DONE</span>
+            <span class="area-tag">エントランス〜ハーバー</span>
+          </div>
+        </div>
+        <div class="spot-title">① 25周年ツリー＆ミラコスタ通りの光のトンネル</div>
+        <div class="pose-tags">
+          <span class="pose-tag">📐 見上げ広角 0.5〜1倍</span>
+          <span class="pose-tag">👗 全身コーデ映え</span>
+        </div>
+        <div class="photo-tip">
+          <span class="photo-tip-label">📸 撮り方のコツ</span>
+          入園直後の「ジュビリーブルー」のツリーは必見！ツリーに少し近づき、下から見上げるアングルで撮ると、全身コーデと光の粒が綺麗に収まります。
+        </div>
+        <button class="check-btn" type="button" onclick="toggleCheck('spot-1')">📷 撮影完了にする</button>
+      </div>
+
+      <div class="spot-card" id="spot-2">
+        <div class="card-header">
+          <span class="time-tag">17:25 - 18:10</span>
+          <div class="header-right">
+            <span class="done-stamp">✓ DONE</span>
+            <span class="area-tag">アメリカンウォーターフロント</span>
+          </div>
+        </div>
+        <div class="spot-title">② S.S.コロンビア号前の巨大ツリー＆ニューヨーク街並み</div>
+        <div class="pose-tags">
+          <span class="pose-tag">👭 見上げる後ろ姿</span>
+          <span class="pose-tag">🗽 海外ストリート風引き画</span>
+        </div>
+        <div class="photo-tip">
+          <span class="photo-tip-label">📸 撮り方のコツ</span>
+          25周年仕様の巨大ツリーと豪華客船が並ぶ一番の映えスポット！2人でツリーを見上げる後ろ姿や、ブロードウェイの劇場看板を背景にした海外ストリート風の引きショットがおすすめ。
+        </div>
+        <button class="check-btn" type="button" onclick="toggleCheck('spot-2')">📷 撮影完了にする</button>
+      </div>
+
+      <div class="spot-card" id="spot-3">
+        <div class="card-header">
+          <span class="time-tag">18:10 - 18:50</span>
+          <div class="header-right">
+            <span class="done-stamp">✓ DONE</span>
+            <span class="area-tag">ウォーターフロントパーク周辺</span>
+          </div>
+        </div>
+        <div class="spot-title">③ クリスマス限定ドリンク＆チュロスで乾杯ショット</div>
+        <div class="pose-tags">
+          <span class="pose-tag">🥂 手元乾杯構図</span>
+          <span class="pose-tag">✨ ポートレート玉ボケ</span>
+        </div>
+        <div class="photo-tip">
+          <span class="photo-tip-label">📸 撮り方のコツ</span>
+          ハドソンリバー・ハーベストやニューヨーク・デリ周辺で季節限定ドリンクやチュロスを調達！光を背景にドリンクを手元で乾杯する構図（ポートレートモード）が抜群に可愛いです。
+        </div>
+        <button class="check-btn" type="button" onclick="toggleCheck('spot-3')">📷 撮影完了にする</button>
+      </div>
+
+      <div class="spot-card" id="spot-4">
+        <div class="card-header">
+          <span class="time-tag">18:50 - 19:35</span>
+          <div class="header-right">
+            <span class="done-stamp">✓ DONE</span>
+            <span class="area-tag">メディテレーニアンハーバー</span>
+          </div>
+        </div>
+        <div class="spot-title">④ ポンテ・ヴェッキオ（橋の上）＆ハーバー夜景</div>
+        <div class="pose-tags">
+          <span class="pose-tag">🌉 水面リフレクション</span>
+          <span class="pose-tag">🌋 火山＆夜景バック</span>
+        </div>
+        <div class="photo-tip">
+          <span class="photo-tip-label">📸 撮り方のコツ</span>
+          赤い橋「ポンテ・ヴェッキオ」からハーバーの夜景と水面の光の反射をバックに撮影！ヨーロッパの橋の上のような大人っぽいロマンチックな写真に仕上がります。
+        </div>
+        <button class="check-btn" type="button" onclick="toggleCheck('spot-4')">📷 撮影完了にする</button>
+      </div>
+
+      <div class="spot-card" id="spot-5">
+        <div class="card-header">
+          <span class="time-tag">19:35 - 20:15</span>
+          <div class="header-right">
+            <span class="done-stamp">✓ DONE</span>
+            <span class="area-tag">アラビアンコースト</span>
+          </div>
+        </div>
+        <div class="spot-title">⑤ 宮殿の噴水前＆ジャスミンのフライングカーペット周辺</div>
+        <div class="pose-tags">
+          <span class="pose-tag">⛲ 噴水の縁でお座り</span>
+          <span class="pose-tag">🏮 ランタン横顔ショット</span>
+        </div>
+        <div class="photo-tip">
+          <span class="photo-tip-label">📸 撮り方のコツ</span>
+          夜の宮殿はライトアップが幻想的で、実は人も落ち着く穴場！噴水の縁に座って談笑している自然なショットや、エキゾチックなランタンの下での横顔ショットが映えます。
+        </div>
+        <button class="check-btn" type="button" onclick="toggleCheck('spot-5')">📷 撮影完了にする</button>
+      </div>
+
+      <div class="spot-card" id="spot-6">
+        <div class="card-header">
+          <span class="time-tag">20:15 - 21:00</span>
+          <div class="header-right">
+            <span class="done-stamp">✓ DONE</span>
+            <span class="area-tag">ハーバー〜エントランス</span>
+          </div>
+        </div>
+        <div class="spot-title">⑥ 環境演出「スパークリング・ジュビリー・ナイト」＆花火フィナーレ</div>
+        <div class="pose-tags">
+          <span class="pose-tag">🎆 20:30 花火</span>
+          <span class="pose-tag">🌍 地球儀前で締め撮影</span>
+        </div>
+        <div class="photo-tip">
+          <span class="photo-tip-label">📸 撮り方のコツ</span>
+          20:15からの25周年環境演出、20:30の花火「スターブライト・クリスマス」、20:55のラスト演出までハーバー周辺で満喫！最後はアクアスフィア（地球儀）前で締めの記念撮影を。
+        </div>
+        <button class="check-btn" type="button" onclick="toggleCheck('spot-6')">📷 撮影完了にする</button>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2 class="en-serif">NIGHT PHOTO TIPS</h2>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-item">
+        <h3>💡 顔が暗くならない裏ワザ</h3>
+        スマホの「ナイトモード」はオフにするか、画面をタップして太陽マークを少し上にスライド。街灯やショーウィンドウの明かりが顔に当たる向きに立つのが鉄則！
+      </div>
+      <div class="tip-item">
+        <h3>✨ イルミネーションを綺麗にぼかす</h3>
+        iPhoneなら「ポートレートモード（F値 2.8〜4.0くらい）」で、背景のツリーや街灯から2〜3m離れて撮ると、光の玉ボケがプロ並みに仕上がります。
+      </div>
+      <div class="tip-item">
+        <h3>🧣 防寒＆バッテリー対策</h3>
+        12月の海辺は風冷えします。貼るカイロを腰に、さらにモバイルバッテリーは必須（寒さでスマホの電池減りが早くなります）。
+      </div>
+    </div>
   </div>
 
-  <div class="section-title">
-    <h2 class="en-serif">PARK ROUTE MAP</h2>
-  </div>
-
-  <div class="map-card">
-    <div class="map-caption">
-      <span>🗺️ パーク全体ルート（時計回り）</span>
-      <span class="route-flow">① → ② → ③ → ④ → ⑤ → ⑥</span>
+  <!-- ==================== タブ2：食べ物・グルメ ==================== -->
+  <div id="tab-food" class="tab-panel">
+    <div class="intro-box">
+      <strong>🍿 撮影ルート沿いの食べ歩きガイド：</strong><br>
+      4時間の滞在で時間がもったいないので、<strong>移動ルート上のワゴン＆カウンター店</strong>でサクッと買えて、写真映え＋身体が温まるメニューをルート順にまとめました！
     </div>
-    <div class="map-img-wrap">
-      <img src="IMG_0939.jpeg" alt="東京ディズニーシー ナイトフォト全体ルートマップ">
-    </div>
-    <div class="map-legend">
-      <span>🟡 <strong>17:00〜20:15 撮影ルート</strong>（エントランスから左側・豪華客船方面へ時計回り）</span>
-      <span>🔵 <strong>20:15〜 フィナーレ</strong>（ハーバーへ戻り環境演出＆花火鑑賞）</span>
-    </div>
-  </div>
 
-  <div class="section-title">
-    <h2 class="en-serif">TIMELINE & SPOTS</h2>
-  </div>
+    <div class="section-title">
+      <h2 class="en-serif">FOOD & DRINK SPOTS</h2>
+    </div>
 
-  <div class="timeline">
-    <div class="spot-card" id="spot-1">
+    <div class="info-card">
       <div class="card-header">
-        <span class="time-tag">17:00 - 17:25</span>
-        <div class="header-right">
-          <span class="done-stamp">✓ DONE</span>
-          <span class="area-tag">エントランス〜ハーバー</span>
-        </div>
+        <span class="time-tag">ルート①〜②の間</span>
+        <span class="area-tag">メディテレーニアンハーバー</span>
       </div>
-      <div class="spot-title">① 25周年ツリー＆ミラコスタ通りの光のトンネル</div>
-      <div class="pose-tags">
-        <span class="pose-tag">📐 見上げ広角 0.5〜1倍</span>
-        <span class="pose-tag">👗 全身コーデ映え</span>
-      </div>
-      <div class="photo-tip">
-        <span class="photo-tip-label">📸 撮り方のコツ</span>
-        入園直後の「ジュビリーブルー」のツリーは必見！ツリーに少し近づき、下から見上げるアングルで撮ると、全身コーデと光の粒が綺麗に収まります。
-      </div>
-      <button class="check-btn" type="button" onclick="toggleCheck('spot-1')">📷 撮影完了にする</button>
+      <div class="spot-title">🍷 リフレスコス / ザンビーニ横ワゴン</div>
+      <p class="info-desc">ハーバーからアメリカンウォーターフロントへ向かう坂道の手前。ホットワインや季節のスペシャルドリンク、スモークターキーレッグが買えます。</p>
+      <div class="location-badge">📍 場所：ソアリン方面へ向かう階段・坂の下あたり</div>
     </div>
 
-    <div class="spot-card" id="spot-2">
+    <div class="info-card">
       <div class="card-header">
-        <span class="time-tag">17:25 - 18:10</span>
-        <div class="header-right">
-          <span class="done-stamp">✓ DONE</span>
-          <span class="area-tag">アメリカンウォーターフロント</span>
-        </div>
+        <span class="time-tag">ルート③（イチオシ！）</span>
+        <span class="area-tag">アメリカンウォーターフロント</span>
       </div>
-      <div class="spot-title">② S.S.コロンビア号前の巨大ツリー＆ニューヨーク街並み</div>
-      <div class="pose-tags">
-        <span class="pose-tag">👭 見上げる後ろ姿</span>
-        <span class="pose-tag">🗽 海外ストリート風引き画</span>
-      </div>
-      <div class="photo-tip">
-        <span class="photo-tip-label">📸 撮り方のコツ</span>
-        25周年仕様の巨大ツリーと豪華客船が並ぶ一番の映えスポット！2人でツリーを見上げる後ろ姿や、ブロードウェイの劇場看板を背景にした海外ストリート風の引きショットがおすすめ。
-      </div>
-      <button class="check-btn" type="button" onclick="toggleCheck('spot-2')">📷 撮影完了にする</button>
+      <div class="spot-title">🥨 ハドソンリバー・ハーベスト＆リバティ・ランディング・ダイナー</div>
+      <p class="info-desc">巨大ツリー撮影のすぐ隣！ホットドリンク、季節限定チュロス、温かいスープ系メニューが充実。カップを持ってツリー前で乾杯ショットを撮るのに最適です。</p>
+      <div class="location-badge">📍 場所：S.S.コロンビア号のすぐ横・海沿いの通り</div>
     </div>
 
-    <div class="spot-card" id="spot-3">
+    <div class="info-card">
       <div class="card-header">
-        <span class="time-tag">18:10 - 18:50</span>
-        <div class="header-right">
-          <span class="done-stamp">✓ DONE</span>
-          <span class="area-tag">ウォーターフロントパーク周辺</span>
-        </div>
+        <span class="time-tag">ルート③ 屋内休憩なら</span>
+        <span class="area-tag">アメリカンウォーターフロント</span>
       </div>
-      <div class="spot-title">③ クリスマス限定ドリンク＆チュロスで乾杯ショット</div>
-      <div class="pose-tags">
-        <span class="pose-tag">🥂 手元乾杯構図</span>
-        <span class="pose-tag">✨ ポートレート玉ボケ</span>
-      </div>
-      <div class="photo-tip">
-        <span class="photo-tip-label">📸 撮り方のコツ</span>
-        ハドソンリバー・ハーベストやニューヨーク・デリ周辺で季節限定ドリンクやチュロスを調達！光を背景にドリンクを手元で乾杯する構図（ポートレートモード）が抜群に可愛いです。
-      </div>
-      <button class="check-btn" type="button" onclick="toggleCheck('spot-3')">📷 撮影完了にする</button>
+      <div class="spot-title">🥪 ニューヨーク・デリ</div>
+      <p class="info-desc">寒くなったらここ！席数が多く回転が早いサンドウィッチ専門店。季節のスペシャルセットや温かいスープで15〜20分だけ暖を取るのに便利です。</p>
+      <div class="location-badge">📍 場所：ブロードウェイ・ミュージックシアター向かい</div>
     </div>
 
-    <div class="spot-card" id="spot-4">
+    <div class="info-card">
       <div class="card-header">
-        <span class="time-tag">18:50 - 19:35</span>
-        <div class="header-right">
-          <span class="done-stamp">✓ DONE</span>
-          <span class="area-tag">メディテレーニアンハーバー</span>
-        </div>
+        <span class="time-tag">ルート③〜④の間</span>
+        <span class="area-tag">ポートディスカバリー</span>
       </div>
-      <div class="spot-title">④ ポンテ・ヴェッキオ（橋の上）＆ハーバー夜景</div>
-      <div class="pose-tags">
-        <span class="pose-tag">🌉 水面リフレクション</span>
-        <span class="pose-tag">🌋 火山＆夜景バック</span>
-      </div>
-      <div class="photo-tip">
-        <span class="photo-tip-label">📸 撮り方のコツ</span>
-        赤い橋「ポンテ・ヴェッキオ」からハーバーの夜景と水面の光の反射をバックに撮影！ヨーロッパの橋の上のような大人っぽいロマンチックな写真に仕上がります。
-      </div>
-      <button class="check-btn" type="button" onclick="toggleCheck('spot-4')">📷 撮影完了にする</button>
+      <div class="spot-title">🍤 シーサイドスナック / ベイサイド・テイクアウト</div>
+      <p class="info-desc">ポンテ・ヴェッキオ（赤い橋）の手前エリア。定番の「うきわまん」や「寿司ロール」、温かいドリンクで小腹を満たしながら移動できます。</p>
+      <div class="location-badge">📍 場所：アクアトピア周辺・海沿いの通路</div>
     </div>
 
-    <div class="spot-card" id="spot-5">
+    <div class="info-card">
       <div class="card-header">
-        <span class="time-tag">19:35 - 20:15</span>
-        <div class="header-right">
-          <span class="done-stamp">✓ DONE</span>
-          <span class="area-tag">アラビアンコースト</span>
-        </div>
+        <span class="time-tag">ルート④〜⑤の間</span>
+        <span class="area-tag">ミステリアスアイランド</span>
       </div>
-      <div class="spot-title">⑤ 宮殿の噴水前＆ジャスミンのフライングカーペット周辺</div>
-      <div class="pose-tags">
-        <span class="pose-tag">⛲ 噴水の縁でお座り</span>
-        <span class="pose-tag">🏮 ランタン横顔ショット</span>
-      </div>
-      <div class="photo-tip">
-        <span class="photo-tip-label">📸 撮り方のコツ</span>
-        夜の宮殿はライトアップが幻想的で、実は人も落ち着く穴場！噴水の縁に座って談笑している自然なショットや、エキゾチックなランタンの下での横顔ショットが映えます。
-      </div>
-      <button class="check-btn" type="button" onclick="toggleCheck('spot-5')">📷 撮影完了にする</button>
+      <div class="spot-title">🥟 ノーチラスギャレー</div>
+      <p class="info-desc">プロメテウス火山のふもと、水面すぐそばの穴場テラス席。熱々の「ギョウザドッグ」とホットドリンクで夜景を眺めながら一息つけます。</p>
+      <div class="location-badge">📍 場所：海底2万マイル近く・火山の内側の水辺</div>
     </div>
 
-    <div class="spot-card" id="spot-6">
+    <div class="info-card">
       <div class="card-header">
-        <span class="time-tag">20:15 - 21:00</span>
-        <div class="header-right">
-          <span class="done-stamp">✓ DONE</span>
-          <span class="area-tag">ハーバー〜エントランス</span>
-        </div>
+        <span class="time-tag">ルート⑤ ゴール付近</span>
+        <span class="area-tag">アラビアンコースト</span>
       </div>
-      <div class="spot-title">⑥ 環境演出「スパークリング・ジュビリー・ナイト」＆花火フィナーレ</div>
-      <div class="pose-tags">
-        <span class="pose-tag">🎆 20:30 花火</span>
-        <span class="pose-tag">🌍 地球儀前で締め撮影</span>
-      </div>
-      <div class="photo-tip">
-        <span class="photo-tip-label">📸 撮り方のコツ</span>
-        20:15からの25周年環境演出、20:30の花火「スターブライト・クリスマス」、20:55のラスト演出までハーバー周辺で満喫！最後はアクアスフィア（地球儀）前で締めの記念撮影を。
-      </div>
-      <button class="check-btn" type="button" onclick="toggleCheck('spot-6')">📷 撮影完了にする</button>
+      <div class="spot-title">🍛 サルタンズ・オアシス</div>
+      <p class="info-desc">宮殿の噴水前すぐ近く！温かい「チャイ」や「サルタンズ・サンデー」、マンゴー系スイーツ、カレー風味のスナックが楽しめます。</p>
+      <div class="location-badge">📍 場所：キャラバンカルーセル（2階建て回転木馬）の横</div>
+    </div>
+
+    <div class="photo-tip no-margin">
+      <span class="photo-tip-label">📱 モバイルオーダー活用のコツ</span>
+      「ニューヨーク・デリ」や「カスバ・フードコート（アラビアンコースト）」などは東京ディズニーリゾート・アプリから<strong>ディズニー・モバイルオーダー</strong>が可能。移動中に注文しておけば列に並ばず受け取れます。
     </div>
   </div>
 
-  <div class="section-title">
-    <h2 class="en-serif">NIGHT PHOTO TIPS</h2>
+  <!-- ==================== タブ3：トイレ位置 ==================== -->
+  <div id="tab-restroom" class="tab-panel">
+    <div class="intro-box">
+      <strong>🚻 撮影ルート順・トイレ早見表：</strong><br>
+      12月の夜は冷えやすく、花火前後（20:15〜20:45）はハーバー周辺のトイレが混み合います。<strong>移動のついでに空いている穴場トイレ</strong>に寄るのがスムーズです！
+    </div>
+
+    <div class="section-title">
+      <h2 class="en-serif">RESTROOM LOCATIONS</h2>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">① エントランス付近</span>
+        <span class="area-tag">ディズニーシー・プラザ</span>
+      </div>
+      <div class="spot-title">🌍 地球儀（アクアスフィア）の左右両サイド</div>
+      <p class="info-desc">入園ゲートを通ってすぐ、地球儀の広場を囲む建物の左右両側に大きなトイレがあります。入園直後と退園前のタイミングに便利です。</p>
+      <div class="location-badge">📍 目印：チケットブースを抜けて地球儀の左右奥</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">②〜③ アメフロ周辺（おすすめ！）</span>
+        <span class="area-tag">アメリカンウォーターフロント</span>
+      </div>
+      <div class="spot-title">🗽 ウォーターフロントパーク横 ＆ タワー・オブ・テラー横</div>
+      <p class="info-desc">S.S.コロンビア号の巨大ツリーから徒歩1〜2分。特に<strong>ウォーターフロントパークの奥（タワー・オブ・テラー側）</strong>のトイレは個室数が多く比較的スムーズです。</p>
+      <div class="location-badge">📍 目印：ニューヨーク・デリと公園の間 / タワテラ左側</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">④ 橋の前後（穴場！）</span>
+        <span class="area-tag">ハーバー〜ポートディスカバリー</span>
+      </div>
+      <div class="spot-title">🌉 ポンテ・ヴェッキオ下 ＆ アクアトピア横</div>
+      <p class="info-desc">ハーバー正面のトイレは混雑しますが、<strong>赤い橋（ポンテ・ヴェッキオ）を渡った先</strong>や<strong>ポートディスカバリー側</strong>のトイレは夜は空いていることが多い穴場です。</p>
+      <div class="location-badge">📍 目印：ホライズンベイ・レストラン近く / 橋のたもと</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">⑤ アラビアンコースト</span>
+        <span class="area-tag">アラビアンコースト</span>
+      </div>
+      <div class="spot-title">🕌 カスバ・フードコート横 ＆ マーメイドラグーン入口側</div>
+      <p class="info-desc">夜の宮殿撮影の前後ならここ。花火（20:30）の前に一度寄っておくと、後半のハーバー戻りで並ばずに済みます。</p>
+      <div class="location-badge">📍 目印：カレー屋さん（カスバ）のすぐ隣・通路奥</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">⑥ フィナーレ・ハーバー周辺</span>
+        <span class="area-tag">メディテレーニアンハーバー</span>
+      </div>
+      <div class="spot-title">⛵ ザンビーニ・ブラザーズ・リストランテ横 ＆ カフェ・ポルトフィーノ横</div>
+      <p class="info-desc">ハーバーの左右両側にあります。ショー・花火終了直後は行列ができるため、<strong>20:15の演出が始まる前</strong>に済ませておくのが鉄則です。</p>
+      <div class="location-badge">📍 目印：ミラコスタ通りを抜けてすぐ左右の建物内</div>
+    </div>
   </div>
 
-  <div class="tips-grid">
-    <div class="tip-item">
-      <h3>💡 顔が暗くならない裏ワザ</h3>
-      スマホの「ナイトモード」はオフにするか、画面をタップして太陽マークを少し上にスライド。街灯やショーウィンドウの明かりが顔に当たる向きに立つのが鉄則！
+  <!-- ==================== タブ4：グッズ・ショップ ==================== -->
+  <div id="tab-shop" class="tab-panel">
+    <div class="intro-box">
+      <strong>🛍️ グッズ・ショップ攻略ガイド：</strong><br>
+      20:30の花火終了〜21:00の閉園間際はエントランス前の大型ショップがレジ待ちで大混雑します。<strong>入園直後に身に着けグッズを買い、お土産は19〜20時台に買う</strong>のが快適です！
     </div>
-    <div class="tip-item">
-      <h3>✨ イルミネーションを綺麗にぼかす</h3>
-      iPhoneなら「ポートレートモード（F値 2.8〜4.0くらい）」で、背景のツリーや街灯から2〜3m離れて撮ると、光の玉ボケがプロ並みに仕上がります。
+
+    <div class="section-title">
+      <h2 class="en-serif">GOODS & SHOPS</h2>
     </div>
-    <div class="tip-item">
-      <h3>🧣 防寒＆バッテリー対策</h3>
-      12月の海辺は風冷えします。貼るカイロを腰に、さらにモバイルバッテリーは必須（寒さでスマホの電池減りが早くなります）。
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">パーク最大・総合ショップ</span>
+        <span class="area-tag">メディテレーニアンハーバー</span>
+      </div>
+      <div class="spot-title">✨ エンポーリオ（Emporio）</div>
+      <p class="info-desc">25周年限定グッズ、クリスマス限定グッズ、カチューシャ、ファンキャップなど最新アイテムがすべて集まるメインショップ。入園直後にまずここを覗くと気分が一気に上がります。</p>
+      <div class="location-badge">📍 場所：ミラコスタ通りを抜けて右手（火山に向かって右側）</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">お菓子・お土産専門</span>
+        <span class="area-tag">メディテレーニアンハーバー</span>
+      </div>
+      <div class="spot-title">🍪 ヴァレンティーナズ・スウィート</div>
+      <p class="info-desc">限定パッケージのチョコレートやクッキーなど、お菓子のお土産が一堂に揃う大型店。帰り際（20:40以降）は非常に混むので、ハーバーへ戻るタイミングで先に買うのがおすすめ。</p>
+      <div class="location-badge">📍 場所：ミラコスタ通りを抜けて左手（エンポーリオの向かい）</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">身に着けグッズ・アパレル</span>
+        <span class="area-tag">メディテレーニアンハーバー</span>
+      </div>
+      <div class="spot-title">🎀 フィガロズ・クロージアー</div>
+      <p class="info-desc">カチューシャ、ショルダーバッグ、パーカー、防寒用の手袋・マフラーなどファッション系が充実。写真を撮り始める前にここでコーデを整えるのも◎。</p>
+      <div class="location-badge">📍 場所：ミラコスタ通り内（エンポーリオのすぐ手前）</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">ルート②〜③の途中（穴場！）</span>
+        <span class="area-tag">アメリカンウォーターフロント</span>
+      </div>
+      <div class="spot-title">🧸 マクダックス・デパートメントストア</div>
+      <p class="info-desc">ダッフィー＆フレンズのグッズや、クリスマス・25周年アイテムも扱う豪華な百貨店風ショップ。外観のイルミネーションも綺麗で、買い物ついでに写真も撮れます。</p>
+      <div class="location-badge">📍 場所：ウォーターフロントパーク入口・ニューヨークエリア</div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">ルート⑤の途中</span>
+        <span class="area-tag">アラビアンコースト</span>
+      </div>
+      <div class="spot-title">🪔 アグラバーマーケットプレイス</div>
+      <p class="info-desc">ジャスミンやジーニーのグッズのほか、ガラス細工（名入れグラスやアクセサリー）を扱うショップ。記念のペアアイテムを見たい時にぴったりです。</p>
+      <div class="location-badge">📍 場所：宮殿の噴水広場すぐ横</div>
+    </div>
+
+    <div class="photo-tip no-margin">
+      <span class="photo-tip-label">📦 荷物が増えない裏ワザ</span>
+      東京ディズニーリゾート・アプリの「ショッピング」機能を使えば、<strong>入園当日の23:45まで</strong>スマホからパーク内限定グッズを注文して自宅へ配送できます（手ぶらで撮影を楽しみたい時に便利です）。
     </div>
   </div>
 
@@ -632,14 +950,37 @@
 
 <script>
   const STORAGE_KEY = 'tds_night_photo_2026_checked';
+  const TAB_STORAGE_KEY = 'tds_night_photo_2026_active_tab';
   const TOTAL_SPOTS = 6;
 
-  // ページ読み込み時に保存済みのチェック状態を復元
+  // ページ読み込み時に保存済みのチェック状態と選択タブを復元
   document.addEventListener('DOMContentLoaded', () => {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     saved.forEach(id => applyState(id, true));
     updateProgress();
+
+    const savedTab = localStorage.getItem(TAB_STORAGE_KEY);
+    if (savedTab && document.getElementById(savedTab)) {
+      switchTab(savedTab, false);
+    }
   });
+
+  // 上部タブ切り替え
+  function switchTab(tabId, shouldScroll = true) {
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === tabId);
+    });
+
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === tabId);
+    });
+
+    localStorage.setItem(TAB_STORAGE_KEY, tabId);
+
+    if (shouldScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 
   function toggleCheck(id) {
     const card = document.getElementById(id);
@@ -648,7 +989,6 @@
     saveState();
     updateProgress();
 
-    // スマホなら軽く振動フィードバック
     if (willBeChecked && navigator.vibrate) {
       navigator.vibrate(40);
     }
