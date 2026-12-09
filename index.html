@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>TDS Night Photo Guide | 2026.12.15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-navy: #0a1122;
+    --card-bg: #111b33;
+    --card-border: rgba(229, 193, 88, 0.28);
+    --gold: #e5c158;
+    --gold-light: #f5e1a4;
+    --jubilee-blue: #3b82f6;
+    --jubilee-glow: rgba(59, 130, 246, 0.22);
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: var(--bg-navy);
+    color: var(--text-main);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 60px;
+  }
+
+  .en-serif {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.06em;
+  }
+
+  header.hero {
+    position: relative;
+    padding: 50px 20px 38px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, #1e3a73 0%, #0e1933 55%, var(--bg-navy) 100%);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    background: rgba(229, 193, 88, 0.1);
+    margin-bottom: 14px;
+  }
+
+  header.hero h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  header.hero p.subtitle {
+    font-size: 13px;
+    color: #d1d5db;
+    font-weight: 400;
+  }
+
+  .meta-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--gold-light);
+  }
+
+  .meta-bar span {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(229, 193, 88, 0.35);
+    padding: 5px 12px;
+    border-radius: 6px;
+  }
+
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  .intro-box {
+    background: linear-gradient(145deg, rgba(29, 53, 102, 0.45), rgba(17, 27, 51, 0.85));
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #e5e7eb;
+  }
+
+  .intro-box strong {
+    color: var(--gold);
+  }
+
+  .section-title {
+    margin: 32px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title h2 {
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--card-border), transparent);
+  }
+
+  .map-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .map-caption {
+    font-size: 12px;
+    color: #d1d5db;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .map-caption span.route-flow {
+    color: var(--gold-light);
+    font-weight: 700;
+    background: rgba(229, 193, 88, 0.12);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(229, 193, 88, 0.3);
+  }
+
+  .map-img-wrap {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(229, 193, 88, 0.45);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  }
+
+  .map-img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .map-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: #e5e7eb;
+  }
+
+  .map-legend span {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    bottom: 10px;
+    width: 1.5px;
+    background: linear-gradient(180deg, var(--gold), var(--jubilee-blue), var(--gold));
+  }
+
+  .spot-card {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .spot-card::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 22px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  .spot-card.checked {
+    opacity: 0.6;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .time-tag {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .area-tag {
+    font-size: 11px;
+    background: var(--jubilee-glow);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .spot-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .pose-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .pose-tag {
+    font-size: 11px;
+    color: var(--gold-light);
+    background: rgba(229, 193, 88, 0.1);
+    border: 1px solid rgba(229, 193, 88, 0.3);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .photo-tip {
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid var(--gold);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    color: #d1d5db;
+    margin-bottom: 12px;
+  }
+
+  .photo-tip-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 2px;
+  }
+
+  .check-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(229, 193, 88, 0.45);
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .spot-card.checked .check-btn {
+    background: rgba(229, 193, 88, 0.22);
+    color: var(--gold);
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tip-item {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12.5px;
+  }
+
+  .tip-item h3 {
+    font-size: 13.5px;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 36px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">25th ANNIVERSARY × CHRISTMAS 2026</div>
+  <h1 class="en-serif">TOKYO DISNEYSEA<br>NIGHT PHOTO ROUTE</h1>
+  <p class="subtitle">17:00からの4時間で最高の一枚を残す特別ガイド</p>
+  <div class="meta-bar">
+    <span>📅 2026.12.15 (Tue)</span>
+    <span>🕔 17:00 - 21:00</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="intro-box">
+    <strong>✨ 今夜のコンセプト：</strong><br>
+    25周年テーマカラー「ジュビリーブルー」とクリスマスイルミネーションが重なる今年だけの特別な夜。移動ロスをなくし、<strong>光の綺麗なスポット＆映えグルメ</strong>を効率よく巡るゴールデンルートです！
+  </div>
+
+  <div class="section-title">
+    <h2 class="en-serif">PARK ROUTE MAP</h2>
+  </div>
+
+  <div class="map-card">
+    <div class="map-caption">
+      <span>🗺️ パーク全体ルート（時計回り）</span>
+      <span class="route-flow">① → ② → ③ → ④ → ⑤ → ⑥</span>
+    </div>
+    <div class="map-img-wrap">
+      <img src="tds_official_route_map.png" alt="東京ディズニーシー ナイトフォト全体ルートマップ">
+    </div>
+    <div class="map-legend">
+      <span>🟡 <strong>17:00〜20:15 撮影ルート</strong>（エントランスから左側・豪華客船方面へ時計回り）</span>
+      <span>🔵 <strong>20:15〜 フィナーレ</strong>（ハーバーへ戻り環境演出＆花火鑑賞）</span>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2 class="en-serif">TIMELINE & SPOTS</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="spot-card" id="spot-1">
+      <div class="card-header">
+        <span class="time-tag">17:00 - 17:25</span>
+        <span class="area-tag">エントランス〜ハーバー</span>
+      </div>
+      <div class="spot-title">① 25周年ツリー＆ミラコスタ通りの光のトンネル</div>
+      <div class="pose-tags">
+        <span class="pose-tag">📐 見上げ広角 0.5〜1倍</span>
+        <span class="pose-tag">👗 全身コーデ映え</span>
+      </div>
+      <div class="photo-tip">
+        <span class="photo-tip-label">📸 撮り方のコツ</span>
+        入園直後の「ジュビリーブルー」のツリーは必見！ツリーに少し近づき、下から見上げるアングルで撮ると、全身コーデと光の粒が綺麗に収まります。
+      </div>
+      <button class="check-btn" onclick="toggleCheck('spot-1')">✓ 撮影完了チェック</button>
+    </div>
+
+    <div class="spot-card" id="spot-2">
+      <div class="card-header">
+        <span class="time-tag">17:25 - 18:10</span>
+        <span class="area-tag">アメリカンウォーターフロント</span>
+      </div>
+      <div class="spot-title">② S.S.コロンビア号前の巨大ツリー＆ニューヨーク街並み</div>
+      <div class="pose-tags">
+        <span class="pose-tag">👭 見上げる後ろ姿</span>
+        <span class="pose-tag">🗽 海外ストリート風引き画</span>
+      </div>
+      <div class="photo-tip">
+        <span class="photo-tip-label">📸 撮り方のコツ</span>
+        25周年仕様の巨大ツリーと豪華客船が並ぶ一番の映えスポット！2人でツリーを見上げる後ろ姿や、ブロードウェイの劇場看板を背景にした海外ストリート風の引きショットがおすすめ。
+      </div>
+      <button class="check-btn" onclick="toggleCheck('spot-2')">✓ 撮影完了チェック</button>
+    </div>
+
+    <div class="spot-card" id="spot-3">
+      <div class="card-header">
+        <span class="time-tag">18:10 - 18:50</span>
+        <span class="area-tag">ウォーターフロントパーク周辺</span>
+      </div>
+      <div class="spot-title">③ クリスマス限定ドリンク＆チュロスで乾杯ショット</div>
+      <div class="pose-tags">
+        <span class="pose-tag">🥂 手元乾杯構図</span>
+        <span class="pose-tag">✨ ポートレート玉ボケ</span>
+      </div>
+      <div class="photo-tip">
+        <span class="photo-tip-label">📸 撮り方のコツ</span>
+        ハドソンリバー・ハーベストやニューヨーク・デリ周辺で季節限定ドリンクやチュロスを調達！光を背景にドリンクを手元で乾杯する構図（ポートレートモード）が抜群に可愛いです。
+      </div>
+      <button class="check-btn" onclick="toggleCheck('spot-3')">✓ 撮影完了チェック</button>
+    </div>
+
+    <div class="spot-card" id="spot-4">
+      <div class="card-header">
+        <span class="time-tag">18:50 - 19:35</span>
+        <span class="area-tag">メディテレーニアンハーバー</span>
+      </div>
+      <div class="spot-title">④ ポンテ・ヴェッキオ（橋の上）＆ハーバー夜景</div>
+      <div class="pose-tags">
+        <span class="pose-tag">🌉 水面リフレクション</span>
+        <span class="pose-tag">🌋 火山＆夜景バック</span>
+      </div>
+      <div class="photo-tip">
+        <span class="photo-tip-label">📸 撮り方のコツ</span>
+        赤い橋「ポンテ・ヴェッキオ」からハーバーの夜景と水面の光の反射をバックに撮影！ヨーロッパの橋の上のような大人っぽいロマンチックな写真に仕上がります。
+      </div>
+      <button class="check-btn" onclick="toggleCheck('spot-4')">✓ 撮影完了チェック</button>
+    </div>
+
+    <div class="spot-card" id="spot-5">
+      <div class="card-header">
+        <span class="time-tag">19:35 - 20:15</span>
+        <span class="area-tag">アラビアンコースト</span>
+      </div>
+      <div class="spot-title">⑤ 宮殿の噴水前＆ジャスミンのフライングカーペット周辺</div>
+      <div class="pose-tags">
+        <span class="pose-tag">⛲ 噴水の縁でお座り</span>
+        <span class="pose-tag">🏮 ランタン横顔ショット</span>
+      </div>
+      <div class="photo-tip">
+        <span class="photo-tip-label">📸 撮り方のコツ</span>
+        夜の宮殿はライトアップが幻想的で、実は人も落ち着く穴場！噴水の縁に座って談笑している自然なショットや、エキゾチックなランタンの下での横顔ショットが映えます。
+      </div>
+      <button class="check-btn" onclick="toggleCheck('spot-5')">✓ 撮影完了チェック</button>
+    </div>
+
+    <div class="spot-card" id="spot-6">
+      <div class="card-header">
+        <span class="time-tag">20:15 - 21:00</span>
+        <span class="area-tag">ハーバー〜エントランス</span>
+      </div>
+      <div class="spot-title">⑥ 環境演出「スパークリング・ジュビリー・ナイト」＆花火フィナーレ</div>
+      <div class="pose-tags">
+        <span class="pose-tag">🎆 20:30 花火</span>
+        <span class="pose-tag">🌍 地球儀前で締め撮影</span>
+      </div>
+      <div class="photo-tip">
+        <span class="photo-tip-label">📸 撮り方のコツ</span>
+        20:15からの25周年環境演出、20:30の花火「スターブライト・クリスマス」、20:55のラスト演出までハーバー周辺で満喫！最後はアクアスフィア（地球儀）前で締めの記念撮影を。
+      </div>
+      <button class="check-btn" onclick="toggleCheck('spot-6')">✓ 撮影完了チェック</button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2 class="en-serif">NIGHT PHOTO TIPS</h2>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-item">
+      <h3>💡 顔が暗くならない裏ワザ</h3>
+      スマホの「ナイトモード」はオフにするか、画面をタップして太陽マークを少し上にスライド。街灯やショーウィンドウの明かりが顔に当たる向きに立つのが鉄則！
+    </div>
+    <div class="tip-item">
+      <h3>✨ イルミネーションを綺麗にぼかす</h3>
+      iPhoneなら「ポートレートモード（F値 2.8〜4.0くらい）」で、背景のツリーや街灯から2〜3m離れて撮ると、光の玉ボケがプロ並みに仕上がります。
+    </div>
+    <div class="tip-item">
+      <h3>🧣 防寒＆バッテリー対策</h3>
+      12月の海辺は風冷えします。貼るカイロを腰に、さらにモバイルバッテリーは必須（寒さでスマホの電池減りが早くなります）。
+    </div>
+  </div>
+
+  <footer>
+    Have a Magical Christmas Night at Tokyo DisneySea!
+  </footer>
+</div>
+
+<script>
+  function toggleCheck(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('checked');
+    const btn = card.querySelector('.check-btn');
+    if (card.classList.contains('checked')) {
+      btn.textContent = '✨ 撮影クリア！（タップで戻す）';
+    } else {
+      btn.textContent = '✓ 撮影完了チェック';
+    }
+  }
+</script>
+</body>
+</html>
