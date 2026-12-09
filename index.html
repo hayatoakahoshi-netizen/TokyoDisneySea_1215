@@ -17,6 +17,7 @@
     --gold-light: #f5e1a4;
     --jubilee-blue: #3b82f6;
     --jubilee-glow: rgba(59, 130, 246, 0.22);
+    --success-green: #10b981;
     --text-main: #f3f4f6;
     --text-muted: #9ca3af;
   }
@@ -41,9 +42,51 @@
     letter-spacing: 0.06em;
   }
 
+  /* 画面上部に固定される進捗バー */
+  .progress-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 17, 34, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(229, 193, 88, 0.25);
+    padding: 10px 18px;
+  }
+
+  .progress-inner {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--jubilee-blue), var(--gold));
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   header.hero {
     position: relative;
-    padding: 50px 20px 38px;
+    padding: 44px 20px 38px;
     text-align: center;
     background: radial-gradient(circle at 50% 0%, #1e3a73 0%, #0e1933 55%, var(--bg-navy) 100%);
     border-bottom: 1px solid var(--card-border);
@@ -212,7 +255,8 @@
     padding: 18px;
     margin-bottom: 20px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: all 0.25s ease;
+    overflow: hidden;
   }
 
   .spot-card::before {
@@ -225,11 +269,36 @@
     border-radius: 50%;
     background: var(--gold);
     box-shadow: 0 0 10px var(--gold);
+    transition: background 0.25s, box-shadow 0.25s;
   }
 
+  /* 撮影完了時のカード強調デザイン */
   .spot-card.checked {
-    opacity: 0.6;
-    border-color: rgba(255, 255, 255, 0.1);
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(17, 27, 51, 0.95));
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 0 20px rgba(229, 193, 88, 0.18);
+  }
+
+  /* 完了時に右上に出るスタンプ風バッジ */
+  .done-stamp {
+    display: none;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #0a1122;
+    background: var(--gold);
+    padding: 2px 9px;
+    border-radius: 999px;
+    animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .spot-card.checked .done-stamp {
+    display: inline-block;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
   }
 
   .card-header {
@@ -237,6 +306,13 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
+    gap: 6px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .time-tag {
@@ -286,7 +362,7 @@
     border-radius: 0 8px 8px 0;
     font-size: 12.5px;
     color: #d1d5db;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   .photo-tip-label {
@@ -297,26 +373,34 @@
     margin-bottom: 2px;
   }
 
+  /* 撮影完了ボタン（押す前） */
   .check-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     width: 100%;
-    padding: 9px;
-    border-radius: 8px;
-    border: 1px solid rgba(229, 193, 88, 0.45);
-    background: transparent;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gold);
+    background: rgba(229, 193, 88, 0.08);
     color: var(--gold-light);
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 13.5px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
   }
 
+  .check-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* 撮影完了ボタン（押した後：ゴールド塗りつぶし＋黒文字で劇的に変化） */
   .spot-card.checked .check-btn {
-    background: rgba(229, 193, 88, 0.22);
-    color: var(--gold);
+    background: linear-gradient(135deg, #f5e1a4 0%, #e5c158 100%);
+    color: #0a1122;
+    border-color: #f5e1a4;
+    box-shadow: 0 4px 14px rgba(229, 193, 88, 0.4);
   }
 
   .tips-grid {
@@ -348,6 +432,19 @@
 </style>
 </head>
 <body>
+
+<!-- 上部固定の撮影進捗バー -->
+<div class="progress-sticky">
+  <div class="progress-inner">
+    <div class="progress-header">
+      <span id="progressLabel">📸 PHOTO MISSION PROGRESS</span>
+      <span id="progressCount">0 / 6 完了</span>
+    </div>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </div>
+</div>
 
 <header class="hero">
   <div class="badge">25th ANNIVERSARY × CHRISTMAS 2026</div>
@@ -391,7 +488,10 @@
     <div class="spot-card" id="spot-1">
       <div class="card-header">
         <span class="time-tag">17:00 - 17:25</span>
-        <span class="area-tag">エントランス〜ハーバー</span>
+        <div class="header-right">
+          <span class="done-stamp">✓ DONE</span>
+          <span class="area-tag">エントランス〜ハーバー</span>
+        </div>
       </div>
       <div class="spot-title">① 25周年ツリー＆ミラコスタ通りの光のトンネル</div>
       <div class="pose-tags">
@@ -402,13 +502,16 @@
         <span class="photo-tip-label">📸 撮り方のコツ</span>
         入園直後の「ジュビリーブルー」のツリーは必見！ツリーに少し近づき、下から見上げるアングルで撮ると、全身コーデと光の粒が綺麗に収まります。
       </div>
-      <button class="check-btn" onclick="toggleCheck('spot-1')">✓ 撮影完了チェック</button>
+      <button class="check-btn" type="button" onclick="toggleCheck('spot-1')">📷 撮影完了にする</button>
     </div>
 
     <div class="spot-card" id="spot-2">
       <div class="card-header">
         <span class="time-tag">17:25 - 18:10</span>
-        <span class="area-tag">アメリカンウォーターフロント</span>
+        <div class="header-right">
+          <span class="done-stamp">✓ DONE</span>
+          <span class="area-tag">アメリカンウォーターフロント</span>
+        </div>
       </div>
       <div class="spot-title">② S.S.コロンビア号前の巨大ツリー＆ニューヨーク街並み</div>
       <div class="pose-tags">
@@ -419,13 +522,16 @@
         <span class="photo-tip-label">📸 撮り方のコツ</span>
         25周年仕様の巨大ツリーと豪華客船が並ぶ一番の映えスポット！2人でツリーを見上げる後ろ姿や、ブロードウェイの劇場看板を背景にした海外ストリート風の引きショットがおすすめ。
       </div>
-      <button class="check-btn" onclick="toggleCheck('spot-2')">✓ 撮影完了チェック</button>
+      <button class="check-btn" type="button" onclick="toggleCheck('spot-2')">📷 撮影完了にする</button>
     </div>
 
     <div class="spot-card" id="spot-3">
       <div class="card-header">
         <span class="time-tag">18:10 - 18:50</span>
-        <span class="area-tag">ウォーターフロントパーク周辺</span>
+        <div class="header-right">
+          <span class="done-stamp">✓ DONE</span>
+          <span class="area-tag">ウォーターフロントパーク周辺</span>
+        </div>
       </div>
       <div class="spot-title">③ クリスマス限定ドリンク＆チュロスで乾杯ショット</div>
       <div class="pose-tags">
@@ -436,13 +542,16 @@
         <span class="photo-tip-label">📸 撮り方のコツ</span>
         ハドソンリバー・ハーベストやニューヨーク・デリ周辺で季節限定ドリンクやチュロスを調達！光を背景にドリンクを手元で乾杯する構図（ポートレートモード）が抜群に可愛いです。
       </div>
-      <button class="check-btn" onclick="toggleCheck('spot-3')">✓ 撮影完了チェック</button>
+      <button class="check-btn" type="button" onclick="toggleCheck('spot-3')">📷 撮影完了にする</button>
     </div>
 
     <div class="spot-card" id="spot-4">
       <div class="card-header">
         <span class="time-tag">18:50 - 19:35</span>
-        <span class="area-tag">メディテレーニアンハーバー</span>
+        <div class="header-right">
+          <span class="done-stamp">✓ DONE</span>
+          <span class="area-tag">メディテレーニアンハーバー</span>
+        </div>
       </div>
       <div class="spot-title">④ ポンテ・ヴェッキオ（橋の上）＆ハーバー夜景</div>
       <div class="pose-tags">
@@ -453,13 +562,16 @@
         <span class="photo-tip-label">📸 撮り方のコツ</span>
         赤い橋「ポンテ・ヴェッキオ」からハーバーの夜景と水面の光の反射をバックに撮影！ヨーロッパの橋の上のような大人っぽいロマンチックな写真に仕上がります。
       </div>
-      <button class="check-btn" onclick="toggleCheck('spot-4')">✓ 撮影完了チェック</button>
+      <button class="check-btn" type="button" onclick="toggleCheck('spot-4')">📷 撮影完了にする</button>
     </div>
 
     <div class="spot-card" id="spot-5">
       <div class="card-header">
         <span class="time-tag">19:35 - 20:15</span>
-        <span class="area-tag">アラビアンコースト</span>
+        <div class="header-right">
+          <span class="done-stamp">✓ DONE</span>
+          <span class="area-tag">アラビアンコースト</span>
+        </div>
       </div>
       <div class="spot-title">⑤ 宮殿の噴水前＆ジャスミンのフライングカーペット周辺</div>
       <div class="pose-tags">
@@ -470,13 +582,16 @@
         <span class="photo-tip-label">📸 撮り方のコツ</span>
         夜の宮殿はライトアップが幻想的で、実は人も落ち着く穴場！噴水の縁に座って談笑している自然なショットや、エキゾチックなランタンの下での横顔ショットが映えます。
       </div>
-      <button class="check-btn" onclick="toggleCheck('spot-5')">✓ 撮影完了チェック</button>
+      <button class="check-btn" type="button" onclick="toggleCheck('spot-5')">📷 撮影完了にする</button>
     </div>
 
     <div class="spot-card" id="spot-6">
       <div class="card-header">
         <span class="time-tag">20:15 - 21:00</span>
-        <span class="area-tag">ハーバー〜エントランス</span>
+        <div class="header-right">
+          <span class="done-stamp">✓ DONE</span>
+          <span class="area-tag">ハーバー〜エントランス</span>
+        </div>
       </div>
       <div class="spot-title">⑥ 環境演出「スパークリング・ジュビリー・ナイト」＆花火フィナーレ</div>
       <div class="pose-tags">
@@ -487,7 +602,7 @@
         <span class="photo-tip-label">📸 撮り方のコツ</span>
         20:15からの25周年環境演出、20:30の花火「スターブライト・クリスマス」、20:55のラスト演出までハーバー周辺で満喫！最後はアクアスフィア（地球儀）前で締めの記念撮影を。
       </div>
-      <button class="check-btn" onclick="toggleCheck('spot-6')">✓ 撮影完了チェック</button>
+      <button class="check-btn" type="button" onclick="toggleCheck('spot-6')">📷 撮影完了にする</button>
     </div>
   </div>
 
@@ -516,14 +631,59 @@
 </div>
 
 <script>
+  const STORAGE_KEY = 'tds_night_photo_2026_checked';
+  const TOTAL_SPOTS = 6;
+
+  // ページ読み込み時に保存済みのチェック状態を復元
+  document.addEventListener('DOMContentLoaded', () => {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    saved.forEach(id => applyState(id, true));
+    updateProgress();
+  });
+
   function toggleCheck(id) {
     const card = document.getElementById(id);
-    card.classList.toggle('checked');
+    const willBeChecked = !card.classList.contains('checked');
+    applyState(id, willBeChecked);
+    saveState();
+    updateProgress();
+
+    // スマホなら軽く振動フィードバック
+    if (willBeChecked && navigator.vibrate) {
+      navigator.vibrate(40);
+    }
+  }
+
+  function applyState(id, isChecked) {
+    const card = document.getElementById(id);
+    if (!card) return;
     const btn = card.querySelector('.check-btn');
-    if (card.classList.contains('checked')) {
-      btn.textContent = '✨ 撮影クリア！（タップで戻す）';
+    if (isChecked) {
+      card.classList.add('checked');
+      btn.textContent = '✨ 撮影完了済み（タップで戻す）';
     } else {
-      btn.textContent = '✓ 撮影完了チェック';
+      card.classList.remove('checked');
+      btn.textContent = '📷 撮影完了にする';
+    }
+  }
+
+  function saveState() {
+    const checkedIds = Array.from(document.querySelectorAll('.spot-card.checked'))
+      .map(card => card.id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedIds));
+  }
+
+  function updateProgress() {
+    const count = document.querySelectorAll('.spot-card.checked').length;
+    const percent = Math.round((count / TOTAL_SPOTS) * 100);
+    document.getElementById('progressFill').style.width = percent + '%';
+    document.getElementById('progressCount').textContent = `${count} / ${TOTAL_SPOTS} 完了`;
+
+    const label = document.getElementById('progressLabel');
+    if (count === TOTAL_SPOTS) {
+      label.textContent = '🎉 ALL SPOTS COMPLETED!';
+    } else {
+      label.textContent = '📸 PHOTO MISSION PROGRESS';
     }
   }
 </script>
