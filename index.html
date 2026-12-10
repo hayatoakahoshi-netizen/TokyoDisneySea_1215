@@ -52,7 +52,7 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(229, 193, 88, 0.28);
-    padding: 10px 14px 10px;
+    padding: 9px 10px 9px;
   }
 
   .top-inner {
@@ -60,12 +60,12 @@
     margin: 0 auto;
   }
 
-  /* 4タブ切り替えバー */
+  /* 5タブ切り替えバー */
   .nav-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-bottom: 9px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
   }
 
   .nav-tab {
@@ -74,19 +74,21 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 7px 4px;
-    border-radius: 10px;
+    padding: 6px 2px;
+    border-radius: 9px;
     border: 1px solid rgba(229, 193, 88, 0.25);
     background: rgba(255, 255, 255, 0.04);
     color: #d1d5db;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .nav-tab span.tab-icon {
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.1;
   }
 
@@ -105,6 +107,7 @@
     font-weight: 700;
     color: var(--gold-light);
     margin-bottom: 5px;
+    padding: 0 2px;
   }
 
   .progress-track {
@@ -125,7 +128,7 @@
 
   header.hero {
     position: relative;
-    padding: 36px 20px 32px;
+    padding: 34px 20px 30px;
     text-align: center;
     background: radial-gradient(circle at 50% 0%, #1e3a73 0%, #0e1933 55%, var(--bg-navy) 100%);
     border-bottom: 1px solid var(--card-border);
@@ -293,6 +296,215 @@
     background: rgba(255, 255, 255, 0.06);
     padding: 5px 10px;
     border-radius: 6px;
+  }
+
+  /* ==================== 当日の流れタブ専用デザイン ==================== */
+  .flow-step-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
+  }
+
+  .flow-step-card.highlight-dpa {
+    background: linear-gradient(145deg, rgba(59, 130, 246, 0.16), rgba(17, 27, 51, 0.94));
+    border: 1px solid rgba(147, 197, 253, 0.45);
+  }
+
+  .flow-step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0a1122;
+    background: var(--gold);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .step-pill.blue {
+    background: #60a5fa;
+    color: #0a1122;
+  }
+
+  .flow-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 8px;
+  }
+
+  .flow-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 13px;
+    color: #e5e7eb;
+    line-height: 1.6;
+  }
+
+  .flow-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  .flow-list li strong {
+    color: var(--gold-light);
+  }
+
+  .dpa-status-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .dpa-row {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .dpa-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .dpa-tag-ok {
+    color: #6ee7b7;
+  }
+
+  .dpa-tag-mid {
+    color: #fcd34d;
+  }
+
+  .dpa-tag-rare {
+    color: #93c5fd;
+  }
+
+  .dpa-tag-no {
+    color: #fca5a5;
+  }
+
+  .jump-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(229, 193, 88, 0.5);
+    background: rgba(229, 193, 88, 0.12);
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .jump-btn:active {
+    transform: scale(0.98);
+  }
+
+  .train-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .train-route-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .train-time-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(229, 193, 88, 0.3);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .train-time-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .train-time-label {
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  .train-time-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .train-arrow {
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .train-meta {
+    font-size: 12px;
+    color: #d1d5db;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .navitime-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f5e1a4 0%, #e5c158 100%);
+    color: #0a1122;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(229, 193, 88, 0.3);
+    transition: transform 0.2s ease;
+  }
+
+  .navitime-btn:active {
+    transform: scale(0.98);
   }
 
   /* ==================== 食べ物タブ専用デザイン ==================== */
@@ -702,11 +914,15 @@
 </head>
 <body>
 
-<!-- 上部固定のタブ切り替えバー＆撮影進捗バー -->
+<!-- 上部固定の5タブ切り替えバー＆撮影進捗バー -->
 <div class="top-sticky">
   <div class="top-inner">
     <nav class="nav-tabs" aria-label="ページ切り替え">
-      <button type="button" class="nav-tab active" data-target="tab-route" onclick="switchTab('tab-route')">
+      <button type="button" class="nav-tab active" data-target="tab-flow" onclick="switchTab('tab-flow')">
+        <span class="tab-icon">🗓️</span>
+        <span>当日の流れ</span>
+      </button>
+      <button type="button" class="nav-tab" data-target="tab-route" onclick="switchTab('tab-route')">
         <span class="tab-icon">📸</span>
         <span>ルート</span>
       </button>
@@ -746,8 +962,161 @@
 
 <div class="container">
 
-  <!-- ==================== タブ1：ルート・撮影 ==================== -->
-  <div id="tab-route" class="tab-panel active">
+  <!-- ==================== タブ1：当日の流れ ==================== -->
+  <div id="tab-flow" class="tab-panel active">
+    <div class="intro-box">
+      <strong>🗓️ 12/15（火）アフター5完全スケジュール：</strong><br>
+      17:00の入園前から、<strong>入園直後のDPA（プレミアアクセス）確保</strong>、ナイト撮影、そして閉園後の<strong>終電（読売ランド前・大山方面）</strong>までの流れを1ページにまとめました！
+    </div>
+
+    <div class="section-title">
+      <h2 class="en-serif">DAY FLOW & DPA GUIDE</h2>
+    </div>
+
+    <!-- STEP 1: 入園前準備 -->
+    <div class="flow-step-card">
+      <div class="flow-step-header">
+        <span class="time-tag">16:30 - 17:00（入園ゲート待ち）</span>
+        <span class="step-pill">STEP 1：事前準備</span>
+      </div>
+      <div class="spot-title">📱 ゲート通過前にアプリ設定＆チケット共有を完了</div>
+      <ul class="flow-list">
+        <li><strong>チケットのグループ共有：</strong>DPAは入園後でないと買えません。2人分まとめて取るため、事前にアプリの「グループ作成」から相手のチケットを読み込んでおきます。</li>
+        <li><strong>クレジットカード事前登録：</strong>アプリの「ユーザー設定」＞「お支払い方法」にカードを登録しておくと、当日はセキュリティコード（3桁）入力だけで数秒決済できます。</li>
+        <li><strong>通信は4G/5G回線に：</strong>ゲート付近はWi-Fiが混雑するため、スマホのWi-Fiはオフにしておくとスムーズです。</li>
+        <li><strong>防寒＆ICカード残高：</strong>腰に貼るカイロ装着＆モバイルSuica/PASMOに片道1,000円以上チャージ確認。</li>
+      </ul>
+    </div>
+
+    <!-- STEP 2: 17:00入園＆DPA攻略 -->
+    <div class="flow-step-card highlight-dpa">
+      <div class="flow-step-header">
+        <span class="time-tag">17:00 - 17:05（ゲート通過直後）</span>
+        <span class="step-pill blue">STEP 2：DPA確保</span>
+      </div>
+      <div class="spot-title">⚡ 入園ゲートを通ったら歩きながらすぐDPAをチェック！</div>
+      <p class="info-desc">
+        DPAは朝から入園している人も夜の枠を買えますが、<strong>17:00入園（平日）でも18:00〜20:30頃の枠が残っている</strong>アトラクションがあります。まず最初にアプリの「ディズニー・プレミアアクセス」を開いて空き状況を確認！
+      </p>
+
+      <div class="dpa-status-grid">
+        <div class="dpa-row">
+          <div class="dpa-row-head">
+            <span>△ 残っている可能性が高い</span>
+            <span class="dpa-tag-ok">19〜20時台まで残りやすい</span>
+          </div>
+          ラプンツェルのランタンフェスティバル / ピーターパン / レイジングスピリッツ
+        </div>
+        <div class="dpa-row">
+          <div class="dpa-row-head">
+            <span>▲ 日によって残っている</span>
+            <span class="dpa-tag-mid">17:30〜20時頃まで狙える</span>
+          </div>
+          トイ・ストーリー・マニア！ / センター・オブ・ジ・アース / タワー・オブ・テラー
+        </div>
+        <div class="dpa-row">
+          <div class="dpa-row-head">
+            <span>★ 夕方からの追加発行（再販）狙い</span>
+            <span class="dpa-tag-rare">枠復活があれば即確保！</span>
+          </div>
+          アナとエルサのフローズンジャーニー（朝完売でも夕方再販される日あり）
+        </div>
+        <div class="dpa-row">
+          <div class="dpa-row-head">
+            <span>✕ 17:00時点ではほぼ完売</span>
+            <span class="dpa-tag-no">午前〜昼に終了</span>
+          </div>
+          ソアリン / インディ・ジョーンズ / ビリーヴ！（ショー）
+        </div>
+      </div>
+
+      <div class="photo-tip no-margin" style="margin-top: 12px;">
+        <span class="photo-tip-label">⏰ 時間被りに注意</span>
+        20:15からのハーバー演出＆20:30の花火を見たい場合は、DPAの体験時間が<strong>18:00〜20:00の間</strong>に収まる枠を選ぶのがベストです。
+      </div>
+    </div>
+
+    <!-- STEP 3: ナイト撮影ルート -->
+    <div class="flow-step-card">
+      <div class="flow-step-header">
+        <span class="time-tag">17:05 - 21:00（パーク満喫）</span>
+        <span class="step-pill">STEP 3：撮影＆グルメ</span>
+      </div>
+      <div class="spot-title">📸 時計回りルートでイルミネーション撮影＆フィナーレ</div>
+      <ul class="flow-list">
+        <li><strong>17:05〜18:50：</strong>エントランス25周年ツリー → アメフロ巨大ツリー＆限定ドリンク乾杯</li>
+        <li><strong>18:50〜20:15：</strong>ポンテ・ヴェッキオ夜景 → アラビアンコースト宮殿噴水</li>
+        <li><strong>20:15〜21:00：</strong>ハーバーへ戻り25周年環境演出＆<strong>20:30花火</strong> → 地球儀前で締め撮影</li>
+      </ul>
+      <button type="button" class="jump-btn" onclick="switchTab('tab-route')">📸 「ルート」タブで詳細＆マップを見る →</button>
+    </div>
+
+    <!-- STEP 4: 終電＆NAVITIME -->
+    <div class="section-title">
+      <h2 class="en-serif">LAST TRAINS (2026.12.15)</h2>
+    </div>
+
+    <div class="intro-box" style="margin-top: 0; margin-bottom: 16px;">
+      <strong>🚃 退園〜舞浜駅までの移動時間目安：約15〜20分</strong><br>
+      21:00閉園後、イクスピアリ等で食事する場合は<strong>読売ランド前駅方面の終電（22:53発）</strong>が約50分早いため、<strong>22:15頃</strong>の解散が安心です。
+    </div>
+
+    <!-- 読売ランド前駅方面 -->
+    <div class="train-card">
+      <div class="card-header">
+        <span class="time-tag">小田急小田原線 方面</span>
+        <span class="area-tag">退園目安 22:15頃</span>
+      </div>
+      <div class="train-route-title">🏠 舞浜駅 → 読売ランド前駅（平日終電）</div>
+      <div class="train-time-box">
+        <div class="train-time-item">
+          <span class="train-time-label">舞浜駅 発</span>
+          <span class="train-time-val">22:53</span>
+        </div>
+        <span class="train-arrow">── 約2時間1分 ──▶</span>
+        <div class="train-time-item" style="text-align: right;">
+          <span class="train-time-label">読売ランド前 着</span>
+          <span class="train-time-val">00:54</span>
+        </div>
+      </div>
+      <p class="train-meta">
+        経由例：舞浜 →（JR武蔵野線）→ 新松戸 →（常磐線・千代田線直通）→ 代々木上原 →（小田急線）→ 読売ランド前<br>
+        ※22:30頃までに舞浜駅を出られると、新宿・新木場経由で約1時間15〜30分で帰れます。
+      </p>
+      <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E8%AA%AD%E5%A3%B2%E3%83%A9%E3%83%B3%E3%83%89%E5%89%8D&dnvStationCode=00006993&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
+        🚆 NAVITIMEで12/15の終電を見る（読売ランド前）
+      </a>
+    </div>
+
+    <!-- 大山駅方面 -->
+    <div class="train-card">
+      <div class="card-header">
+        <span class="time-tag">東武東上線 方面</span>
+        <span class="area-tag">退園目安 23:05頃</span>
+      </div>
+      <div class="train-route-title">🏠 舞浜駅 → 大山駅（東京都）（平日終電）</div>
+      <div class="train-time-box">
+        <div class="train-time-item">
+          <span class="train-time-label">舞浜駅 発</span>
+          <span class="train-time-val">23:42</span>
+        </div>
+        <span class="train-arrow">── 約58分 ──▶</span>
+        <div class="train-time-item" style="text-align: right;">
+          <span class="train-time-label">大山駅 着</span>
+          <span class="train-time-val">00:40</span>
+        </div>
+      </div>
+      <p class="train-meta">
+        経由例：舞浜 →（JR京葉線）→ 東京 →（東京メトロ丸ノ内線）→ 池袋 →（東武東上線）→ 大山
+      </p>
+      <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E5%A4%A7%E5%B1%B1%28%E6%9D%B1%E4%BA%AC%E9%83%BD%29&dnvStationCode=00005618&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
+        🚆 NAVITIMEで12/15の終電を見る（大山駅）
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== タブ2：ルート・撮影 ==================== -->
+  <div id="tab-route" class="tab-panel">
     <div class="intro-box">
       <strong>✨ 今夜のコンセプト：</strong><br>
       25周年テーマカラー「ジュビリーブルー」とクリスマスイルミネーションが重なる今年だけの特別な夜。移動ロスをなくし、<strong>光の綺麗なスポット＆映えグルメ</strong>を効率よく巡るゴールデンルートです！
@@ -917,7 +1286,7 @@
     </div>
   </div>
 
-  <!-- ==================== タブ2：食べ物・クリスマス限定メニュー ==================== -->
+  <!-- ==================== タブ3：食べ物・クリスマス限定メニュー ==================== -->
   <div id="tab-food" class="tab-panel">
     <div class="intro-box">
       <strong>🎄 クリスマス限定メニュー＆販売店舗マップ：</strong><br>
@@ -950,7 +1319,7 @@
     </div>
   </div>
 
-  <!-- ==================== タブ3：お手洗い位置 ==================== -->
+  <!-- ==================== タブ4：お手洗い位置 ==================== -->
   <div id="tab-restroom" class="tab-panel">
     <div class="section-title" style="margin-top: 22px;">
       <h2 class="en-serif">RESTROOM MAP</h2>
@@ -1030,7 +1399,7 @@
     </div>
   </div>
 
-  <!-- ==================== タブ4：グッズ・ショップ ==================== -->
+  <!-- ==================== タブ5：グッズ・ショップ ==================== -->
   <div id="tab-shop" class="tab-panel">
     <div class="intro-box">
       <strong>🛍️ グッズ・ショップ攻略ガイド：</strong><br>
