@@ -193,7 +193,6 @@
     padding: 0 18px;
   }
 
-  /* タブページの表示制御 */
   .tab-panel {
     display: none;
     animation: fadeIn 0.25s ease;
@@ -1565,7 +1564,7 @@
       <h2 class="en-serif">LAST TRAINS (2026.12.15)</h2>
     </div>
 
-    <!-- ① 読売ランド前駅方面 -->
+    <!-- ① 読売ランド前駅方面（読売.png / 読売_QR.png） -->
     <div class="train-card">
       <div class="card-header">
         <span class="time-tag">小田急小田原線 方面</span>
@@ -1588,19 +1587,18 @@
         ※22:30頃までに舞浜駅を出られると、新宿・新木場経由で約1時間15〜30分で帰宅できます。
       </p>
 
-      <!-- アップロード画像：読売ランドルート＆QRコード -->
       <div class="train-media-box">
         <div class="train-media-label">
           <span>📋 検索結果一覧（舞浜 → 読売ランド前）</span>
           <span>🔍 タップで拡大</span>
         </div>
-        <div class="train-schedule-img" onclick="openLightbox('読売ランド.png', '🚃 舞浜 → 読売ランド前 終電一覧')">
-          <img src="読売ランド.png" alt="舞浜から読売ランド前への電車時刻表" onerror="handleImgFallback(this, '読売ランド')">
+        <div class="train-schedule-img" onclick="openLightbox('読売.png', '🚃 舞浜 → 読売ランド前 終電一覧')">
+          <img src="読売.png" alt="舞浜から読売ランド前への電車時刻表">
         </div>
 
         <div class="qr-row">
-          <div class="qr-thumb" onclick="openLightbox('読売ランド_QR.png', '📱 読売ランド前方面 NAVITIME QRコード')">
-            <img src="読売ランド_QR.png" alt="読売ランド前方面 QRコード" onerror="handleImgFallback(this, '読売ランド_QR')">
+          <div class="qr-thumb" onclick="openLightbox('読売_QR.png', '📱 読売ランド前方面 NAVITIME QRコード')">
+            <img src="読売_QR.png" alt="読売ランド前方面 QRコード">
           </div>
           <div class="qr-desc">
             <strong>📱 相手のスマホで読み取り用QR</strong>
@@ -1614,7 +1612,7 @@
       </a>
     </div>
 
-    <!-- ② 大山駅方面 -->
+    <!-- ② 大山駅方面（大山.png / 大山_QR.png） -->
     <div class="train-card">
       <div class="card-header">
         <span class="time-tag">東武東上線 方面</span>
@@ -1636,19 +1634,18 @@
         経由例：舞浜 →（JR京葉線）→ 東京 →（東京メトロ丸ノ内線）→ 池袋 →（東武東上線）→ 大山
       </p>
 
-      <!-- アップロード画像：大山ルート＆QRコード -->
       <div class="train-media-box">
         <div class="train-media-label">
           <span>📋 検索結果一覧（舞浜 → 大山）</span>
           <span>🔍 タップで拡大</span>
         </div>
         <div class="train-schedule-img" onclick="openLightbox('大山.png', '🚃 舞浜 → 大山（東京都） 終電一覧')">
-          <img src="大山.png" alt="舞浜から大山への電車時刻表" onerror="handleImgFallback(this, '大山')">
+          <img src="大山.png" alt="舞浜から大山への電車時刻表">
         </div>
 
         <div class="qr-row">
           <div class="qr-thumb" onclick="openLightbox('大山_QR.png', '📱 大山駅方面 NAVITIME QRコード')">
-            <img src="大山_QR.png" alt="大山駅方面 QRコード" onerror="handleImgFallback(this, '大山_QR')">
+            <img src="大山_QR.png" alt="大山駅方面 QRコード">
           </div>
           <div class="qr-desc">
             <strong>📱 相手のスマホで読み取り用QR</strong>
@@ -1684,7 +1681,6 @@
   const TAB_STORAGE_KEY = 'tds_night_photo_2026_active_tab';
   const TOTAL_SPOTS = 6;
 
-  // ページ読み込み時に保存済みの状態復元＆クリスマスメニュー画像（メニュー2.jpg〜メニュー18.jpg）生成
   document.addEventListener('DOMContentLoaded', () => {
     renderXmasMenus();
 
@@ -1698,39 +1694,13 @@
     }
   });
 
-  // Mac特有の濁点文字コード（NFD/NFC）＆拡張子自動フォールバック
-  function handleImgFallback(imgEl, baseName) {
-    const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
-    const nfdName = baseName.normalize('NFD');
-    const candidates = [
-      nfdName + '.png',
-      baseName + '.jpg',
-      nfdName + '.jpg',
-      baseName + '.jpeg',
-      nfdName + '.jpeg',
-      baseName + '.PNG',
-      nfdName + '.PNG'
-    ];
-    if (attempt < candidates.length) {
-      imgEl.dataset.attempt = String(attempt + 1);
-      const nextSrc = candidates[attempt];
-      imgEl.src = nextSrc;
-      const parentBox = imgEl.parentElement;
-      if (parentBox && parentBox.getAttribute('onclick')) {
-        const currentClick = parentBox.getAttribute('onclick');
-        parentBox.setAttribute('onclick', currentClick.replace(/'[^']+'/, `'${nextSrc}'`));
-      }
-    }
-  }
-
-  // メニュー2.jpg〜メニュー18.jpg を自動でカード化して並べる
   function renderXmasMenus() {
     const gallery = document.getElementById('xmasMenuGallery');
     if (!gallery) return;
 
     let html = '';
     for (let fileNum = 2; fileNum <= 18; fileNum++) {
-      const menuIndex = fileNum - 1; // 1〜17番目
+      const menuIndex = fileNum - 1;
       const paddedNum = String(menuIndex).padStart(2, '0');
       const fileName = `メニュー${fileNum}.jpg`;
 
@@ -1749,15 +1719,9 @@
     gallery.innerHTML = html;
   }
 
-  // 画像拡大モーダルを開く・閉じる
   function openLightbox(src, title) {
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightboxImg');
-    lbImg.dataset.attempt = '0';
-    lbImg.onerror = function() {
-      const base = src.replace(/\.[^.]+$/, '');
-      handleImgFallback(lbImg, base);
-    };
     lbImg.src = src;
     document.getElementById('lightboxTitle').textContent = title;
     lb.classList.add('open');
@@ -1770,7 +1734,6 @@
     document.body.style.overflow = '';
   }
 
-  // 上部タブ切り替え
   function switchTab(tabId, shouldScroll = true) {
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.target === tabId);
