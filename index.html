@@ -52,7 +52,7 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(229, 193, 88, 0.28);
-    padding: 9px 10px 9px;
+    padding: 8px 8px 9px;
   }
 
   .top-inner {
@@ -60,11 +60,11 @@
     margin: 0 auto;
   }
 
-  /* 5タブ切り替えバー */
+  /* 6タブ切り替えバー */
   .nav-tabs {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
     margin-bottom: 8px;
   }
 
@@ -74,21 +74,21 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 6px 2px;
-    border-radius: 9px;
+    padding: 6px 1px;
+    border-radius: 8px;
     border: 1px solid rgba(229, 193, 88, 0.25);
     background: rgba(255, 255, 255, 0.04);
     color: #d1d5db;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     white-space: nowrap;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .nav-tab span.tab-icon {
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.1;
   }
 
@@ -298,7 +298,7 @@
     border-radius: 6px;
   }
 
-  /* ==================== 当日の流れタブ専用デザイン ==================== */
+  /* ==================== 当日の流れ＆閉園後タブ専用デザイン ==================== */
   .flow-step-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -391,21 +391,10 @@
     font-weight: 700;
   }
 
-  .dpa-tag-ok {
-    color: #6ee7b7;
-  }
-
-  .dpa-tag-mid {
-    color: #fcd34d;
-  }
-
-  .dpa-tag-rare {
-    color: #93c5fd;
-  }
-
-  .dpa-tag-no {
-    color: #fca5a5;
-  }
+  .dpa-tag-ok { color: #6ee7b7; }
+  .dpa-tag-mid { color: #fcd34d; }
+  .dpa-tag-rare { color: #93c5fd; }
+  .dpa-tag-no { color: #fca5a5; }
 
   .jump-btn {
     display: flex;
@@ -914,7 +903,7 @@
 </head>
 <body>
 
-<!-- 上部固定の5タブ切り替えバー＆撮影進捗バー -->
+<!-- 上部固定の6タブ切り替えバー＆撮影進捗バー -->
 <div class="top-sticky">
   <div class="top-inner">
     <nav class="nav-tabs" aria-label="ページ切り替え">
@@ -937,6 +926,10 @@
       <button type="button" class="nav-tab" data-target="tab-shop" onclick="switchTab('tab-shop')">
         <span class="tab-icon">🛍️</span>
         <span>グッズ</span>
+      </button>
+      <button type="button" class="nav-tab" data-target="tab-after" onclick="switchTab('tab-after')">
+        <span class="tab-icon">🌙</span>
+        <span>閉園後</span>
       </button>
     </nav>
 
@@ -962,15 +955,15 @@
 
 <div class="container">
 
-  <!-- ==================== タブ1：当日の流れ ==================== -->
+  <!-- ==================== タブ1：当日の流れ（パーク内） ==================== -->
   <div id="tab-flow" class="tab-panel active">
     <div class="intro-box">
-      <strong>🗓️ 12/15（火）アフター5完全スケジュール：</strong><br>
-      17:00の入園前から、<strong>入園直後のDPA（プレミアアクセス）確保</strong>、ナイト撮影、そして閉園後の<strong>終電（読売ランド前・大山方面）</strong>までの流れを1ページにまとめました！
+      <strong>🗓️ 12/15（火）アフター5 パーク内スケジュール：</strong><br>
+      17:00の入園前から、<strong>入園直後のDPA（プレミアアクセス）確保</strong>、ナイト撮影、21:00の閉園までの流れです。（閉園後の時間潰し＆終電は<strong>「🌙 閉園後」</strong>タブにまとめています）
     </div>
 
     <div class="section-title">
-      <h2 class="en-serif">DAY FLOW & DPA GUIDE</h2>
+      <h2 class="en-serif">PARK FLOW & DPA GUIDE</h2>
     </div>
 
     <!-- STEP 1: 入園前準備 -->
@@ -1040,78 +1033,18 @@
     <div class="flow-step-card">
       <div class="flow-step-header">
         <span class="time-tag">17:05 - 21:00（パーク満喫）</span>
-        <span class="step-pill">STEP 3：撮影＆グルメ</span>
+        <span class="step-pill">STEP 3：撮影＆フィナーレ</span>
       </div>
-      <div class="spot-title">📸 時計回りルートでイルミネーション撮影＆フィナーレ</div>
+      <div class="spot-title">📸 時計回りルートでイルミネーション撮影＆花火鑑賞</div>
       <ul class="flow-list">
         <li><strong>17:05〜18:50：</strong>エントランス25周年ツリー → アメフロ巨大ツリー＆限定ドリンク乾杯</li>
         <li><strong>18:50〜20:15：</strong>ポンテ・ヴェッキオ夜景 → アラビアンコースト宮殿噴水</li>
-        <li><strong>20:15〜21:00：</strong>ハーバーへ戻り25周年環境演出＆<strong>20:30花火</strong> → 地球儀前で締め撮影</li>
+        <li><strong>20:15〜21:00：</strong>ハーバーへ戻り25周年環境演出＆<strong>20:30花火</strong> → 地球儀前で締め撮影＆退園</li>
       </ul>
-      <button type="button" class="jump-btn" onclick="switchTab('tab-route')">📸 「ルート」タブで詳細＆マップを見る →</button>
-    </div>
-
-    <!-- STEP 4: 終電＆NAVITIME -->
-    <div class="section-title">
-      <h2 class="en-serif">LAST TRAINS (2026.12.15)</h2>
-    </div>
-
-    <div class="intro-box" style="margin-top: 0; margin-bottom: 16px;">
-      <strong>🚃 退園〜舞浜駅までの移動時間目安：約15〜20分</strong><br>
-      21:00閉園後、イクスピアリ等で食事する場合は<strong>読売ランド前駅方面の終電（22:53発）</strong>が約50分早いため、<strong>22:15頃</strong>の解散が安心です。
-    </div>
-
-    <!-- 読売ランド前駅方面 -->
-    <div class="train-card">
-      <div class="card-header">
-        <span class="time-tag">小田急小田原線 方面</span>
-        <span class="area-tag">退園目安 22:15頃</span>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
+        <button type="button" class="jump-btn" style="margin-top: 0;" onclick="switchTab('tab-route')">📸 ルート詳細へ →</button>
+        <button type="button" class="jump-btn" style="margin-top: 0;" onclick="switchTab('tab-after')">🌙 閉園後・終電へ →</button>
       </div>
-      <div class="train-route-title">🏠 舞浜駅 → 読売ランド前駅（平日終電）</div>
-      <div class="train-time-box">
-        <div class="train-time-item">
-          <span class="train-time-label">舞浜駅 発</span>
-          <span class="train-time-val">22:53</span>
-        </div>
-        <span class="train-arrow">── 約2時間1分 ──▶</span>
-        <div class="train-time-item" style="text-align: right;">
-          <span class="train-time-label">読売ランド前 着</span>
-          <span class="train-time-val">00:54</span>
-        </div>
-      </div>
-      <p class="train-meta">
-        経由例：舞浜 →（JR武蔵野線）→ 新松戸 →（常磐線・千代田線直通）→ 代々木上原 →（小田急線）→ 読売ランド前<br>
-        ※22:30頃までに舞浜駅を出られると、新宿・新木場経由で約1時間15〜30分で帰れます。
-      </p>
-      <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E8%AA%AD%E5%A3%B2%E3%83%A9%E3%83%B3%E3%83%89%E5%89%8D&dnvStationCode=00006993&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
-        🚆 NAVITIMEで12/15の終電を見る（読売ランド前）
-      </a>
-    </div>
-
-    <!-- 大山駅方面 -->
-    <div class="train-card">
-      <div class="card-header">
-        <span class="time-tag">東武東上線 方面</span>
-        <span class="area-tag">退園目安 23:05頃</span>
-      </div>
-      <div class="train-route-title">🏠 舞浜駅 → 大山駅（東京都）（平日終電）</div>
-      <div class="train-time-box">
-        <div class="train-time-item">
-          <span class="train-time-label">舞浜駅 発</span>
-          <span class="train-time-val">23:42</span>
-        </div>
-        <span class="train-arrow">── 約58分 ──▶</span>
-        <div class="train-time-item" style="text-align: right;">
-          <span class="train-time-label">大山駅 着</span>
-          <span class="train-time-val">00:40</span>
-        </div>
-      </div>
-      <p class="train-meta">
-        経由例：舞浜 →（JR京葉線）→ 東京 →（東京メトロ丸ノ内線）→ 池袋 →（東武東上線）→ 大山
-      </p>
-      <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E5%A4%A7%E5%B1%B1%28%E6%9D%B1%E4%BA%AC%E9%83%BD%29&dnvStationCode=00005618&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
-        🚆 NAVITIMEで12/15の終電を見る（大山駅）
-      </a>
     </div>
   </div>
 
@@ -1463,6 +1396,122 @@
     <div class="photo-tip no-margin">
       <span class="photo-tip-label">📦 荷物が増えない裏ワザ</span>
       東京ディズニーリゾート・アプリの「ショッピング」機能を使えば、<strong>入園当日の23:45まで</strong>スマホからパーク内限定グッズを注文して自宅へ配送できます（手ぶらで撮影を楽しみたい時に便利です）。
+    </div>
+  </div>
+
+  <!-- ==================== タブ6：閉園後（時間潰し＆終電） ==================== -->
+  <div id="tab-after" class="tab-panel">
+    <div class="intro-box">
+      <strong>🌙 21:00閉園後のアフタープラン＆終電ガイド：</strong><br>
+      閉園直後の舞浜駅ホームは大変混雑します。<strong>ボン・ヴォヤージュ</strong>でお土産を見たり、<strong>イクスピアリ</strong>で温かい食事や写真シェアを楽しみながら、終電までゆったり過ごすプランです！
+    </div>
+
+    <div class="section-title">
+      <h2 class="en-serif">AFTER PARK SPOTS</h2>
+    </div>
+
+    <!-- スポット1：ボン・ヴォヤージュ -->
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">21:00 - 22:00（営業目安 〜22:00）</span>
+        <span class="area-tag">舞浜駅・ペデストリアンデッキ直結</span>
+      </div>
+      <div class="spot-title">🧳 ボン・ヴォヤージュ（BON VOYAGE）</div>
+      <p class="info-desc">
+        シーから舞浜駅へ向かう途中の巨大スーツケース型ショップ。パーク閉園後でも<strong>22:00頃まで営業</strong>しているため、パーク内で買い忘れたお土産や25周年・クリスマスグッズを最後にゆっくり選べます。
+      </p>
+      <div class="location-badge">📍 シー出口から徒歩約15分 / 舞浜駅すぐ手前</div>
+    </div>
+
+    <!-- スポット2：イクスピアリ（食事・フードコート） -->
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">21:15 - 22:15（飲食 〜22:00〜22:30頃）</span>
+        <span class="area-tag">イクスピアリ 1F〜4F</span>
+      </div>
+      <div class="spot-title">🍽️ イクスピアリで夜ご飯＆温まりタイム</div>
+      <p class="info-desc">
+        ショップは21:00閉店が多いですが、<strong>1Fフードコート「イクスピアリ・キッチン」</strong>や<strong>3F〜4Fのレストラン街</strong>は22:00〜22:30頃まで営業！<br>
+        ・<strong>1F イクスピアリ・キッチン：</strong>ラーメン、丼、ハンバーグなど各自好きなものをサクッと食べて温まれます。<br>
+        ・<strong>2F〜4F カフェ＆レストラン：</strong>クア・アイナ、モンスーンカフェ、一風堂、ナナズグリーンティーなど夜まで開いているお店が豊富です。
+      </p>
+      <div class="location-badge">📍 舞浜駅南口すぐ・屋内なので寒さゼロ！</div>
+    </div>
+
+    <!-- スポット3：写真シェア＆イルミネーション -->
+    <div class="info-card">
+      <div class="card-header">
+        <span class="time-tag">21:30 - 22:30（時間潰し・余韻）</span>
+        <span class="area-tag">イクスピアリ 2F セレブレーション・プラザ周辺</span>
+      </div>
+      <div class="spot-title">📱 写真の送り合い（AirDrop）＆クリスマス装飾散歩</div>
+      <p class="info-desc">
+        イクスピアリ館内のベンチやカフェで温まりながら、今日撮った写真を<strong>AirDropやLINEアルバムで一気に共有</strong>する時間に最適！2Fの吹き抜け広場（セレブレーション・プラザ）周辺のクリスマスイルミネーションも夜遅くまで綺麗です。
+      </p>
+      <div class="location-badge">📍 場所：イクスピアリ 2F トレイル＆トラック〜プラザ周辺</div>
+    </div>
+
+    <div class="photo-tip">
+      <span class="photo-tip-label">⏰ 解散時間の目安（重要！）</span>
+      2人で帰る方向が分かれる場合、<strong>読売ランド前駅方面の終電（22:53発）</strong>が約50分早いため、<strong>22:15頃</strong>を目安にイクスピアリを出発すると安心です。
+    </div>
+
+    <!-- 終電＆NAVITIMEセクション -->
+    <div class="section-title">
+      <h2 class="en-serif">LAST TRAINS (2026.12.15)</h2>
+    </div>
+
+    <!-- 読売ランド前駅方面 -->
+    <div class="train-card">
+      <div class="card-header">
+        <span class="time-tag">小田急小田原線 方面</span>
+        <span class="area-tag">イクスピアリ出発 22:35目安</span>
+      </div>
+      <div class="train-route-title">🏠 舞浜駅 → 読売ランド前駅（平日終電）</div>
+      <div class="train-time-box">
+        <div class="train-time-item">
+          <span class="train-time-label">舞浜駅 発</span>
+          <span class="train-time-val">22:53</span>
+        </div>
+        <span class="train-arrow">── 約2時間1分 ──▶</span>
+        <div class="train-time-item" style="text-align: right;">
+          <span class="train-time-label">読売ランド前 着</span>
+          <span class="train-time-val">00:54</span>
+        </div>
+      </div>
+      <p class="train-meta">
+        経由例：舞浜 →（JR武蔵野線）→ 新松戸 →（常磐線・千代田線直通）→ 代々木上原 →（小田急線）→ 読売ランド前<br>
+        ※22:30頃までに舞浜駅を出られると、新宿・新木場経由で約1時間15〜30分で帰宅できます。
+      </p>
+      <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E8%AA%AD%E5%A3%B2%E3%83%A9%E3%83%B3%E3%83%89%E5%89%8D&dnvStationCode=00006993&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
+        🚆 NAVITIMEで12/15の終電を見る（読売ランド前）
+      </a>
+    </div>
+
+    <!-- 大山駅方面 -->
+    <div class="train-card">
+      <div class="card-header">
+        <span class="time-tag">東武東上線 方面</span>
+        <span class="area-tag">イクスピアリ出発 23:25目安</span>
+      </div>
+      <div class="train-route-title">🏠 舞浜駅 → 大山駅（東京都）（平日終電）</div>
+      <div class="train-time-box">
+        <div class="train-time-item">
+          <span class="train-time-label">舞浜駅 発</span>
+          <span class="train-time-val">23:42</span>
+        </div>
+        <span class="train-arrow">── 約58分 ──▶</span>
+        <div class="train-time-item" style="text-align: right;">
+          <span class="train-time-label">大山駅 着</span>
+          <span class="train-time-val">00:40</span>
+        </div>
+      </div>
+      <p class="train-meta">
+        経由例：舞浜 →（JR京葉線）→ 東京 →（東京メトロ丸ノ内線）→ 池袋 →（東武東上線）→ 大山
+      </p>
+      <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E5%A4%A7%E5%B1%B1%28%E6%9D%B1%E4%BA%AC%E9%83%BD%29&dnvStationCode=00005618&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
+        🚆 NAVITIMEで12/15の終電を見る（大山駅）
+      </a>
     </div>
   </div>
 
