@@ -17,7 +17,8 @@
     --gold-light: #f5e1a4;
     --jubilee-blue: #3b82f6;
     --jubilee-glow: rgba(59, 130, 246, 0.22);
-    --success-green: #10b981;
+    --xmas-red: #dc2626;
+    --xmas-green: #15803d;
     --text-main: #f3f4f6;
     --text-muted: #9ca3af;
   }
@@ -285,6 +286,179 @@
     border-radius: 6px;
   }
 
+  /* ==================== 食べ物タブ専用デザイン ==================== */
+  .legend-guide-card {
+    background: linear-gradient(145deg, rgba(220, 38, 38, 0.14), rgba(17, 27, 51, 0.92));
+    border: 1px solid rgba(229, 193, 88, 0.42);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .legend-guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .legend-guide-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-guide-img {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid rgba(229, 193, 88, 0.5);
+  }
+
+  .legend-guide-img img {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .legend-guide-note {
+    font-size: 11.5px;
+    color: #d1d5db;
+    margin-top: 9px;
+    line-height: 1.5;
+  }
+
+  .menu-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .xmas-menu-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .xmas-menu-card:active {
+    transform: scale(0.99);
+  }
+
+  .xmas-menu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 4px;
+  }
+
+  .xmas-num-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    background: linear-gradient(135deg, #b91c1c 0%, #15803d 100%);
+    border: 1px solid rgba(245, 225, 164, 0.45);
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+
+  .zoom-hint {
+    font-size: 11px;
+    color: var(--gold-light);
+    opacity: 0.85;
+  }
+
+  .xmas-img-frame {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f8f5f0;
+    border: 1px solid rgba(229, 193, 88, 0.35);
+    cursor: zoom-in;
+  }
+
+  .xmas-img-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* 画像拡大ライトボックス */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(5, 10, 22, 0.94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 20px 14px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-overlay.open {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .lightbox-top {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .lightbox-caption {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .lightbox-close {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(229, 193, 88, 0.5);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .lightbox-img-box {
+    width: 100%;
+    max-width: 680px;
+    max-height: 80vh;
+    overflow: auto;
+    border-radius: 12px;
+    border: 1.5px solid var(--gold);
+    background: #ffffff;
+  }
+
+  .lightbox-img-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ==================== タイムライン・スポットカード ==================== */
   .timeline {
     position: relative;
     padding-left: 20px;
@@ -325,7 +499,6 @@
     transition: background 0.25s, box-shadow 0.25s;
   }
 
-  /* 撮影完了時のカード強調デザイン */
   .spot-card.checked {
     background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(17, 27, 51, 0.95));
     border: 1.5px solid var(--gold);
@@ -430,7 +603,6 @@
     margin-bottom: 2px;
   }
 
-  /* 情報カード（グルメ・トイレ・ショップ用） */
   .info-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -463,7 +635,6 @@
     border-radius: 8px;
   }
 
-  /* 撮影完了ボタン */
   .check-btn {
     display: flex;
     align-items: center;
@@ -531,7 +702,7 @@
         <span>ルート</span>
       </button>
       <button type="button" class="nav-tab" data-target="tab-food" onclick="switchTab('tab-food')">
-        <span class="tab-icon">🍿</span>
+        <span class="tab-icon">🎄</span>
         <span>食べ物</span>
       </button>
       <button type="button" class="nav-tab" data-target="tab-restroom" onclick="switchTab('tab-restroom')">
@@ -737,80 +908,36 @@
     </div>
   </div>
 
-  <!-- ==================== タブ2：食べ物・グルメ ==================== -->
+  <!-- ==================== タブ2：食べ物・クリスマス限定メニュー ==================== -->
   <div id="tab-food" class="tab-panel">
     <div class="intro-box">
-      <strong>🍿 撮影ルート沿いの食べ歩きガイド：</strong><br>
-      4時間の滞在で時間がもったいないので、<strong>移動ルート上のワゴン＆カウンター店</strong>でサクッと買えて、写真映え＋身体が温まるメニューをルート順にまとめました！
+      <strong>🎄 クリスマス限定メニュー＆販売店舗マップ：</strong><br>
+      期間限定メニューの<strong>内容・値段・販売場所（マップ）</strong>をまとめました。気になるカードの<strong>画像をタップすると全画面で拡大</strong>して地図や文字を詳しく見られます！
+    </div>
+
+    <!-- アイコン凡例説明カード（メニュー1.jpg） -->
+    <div class="legend-guide-card">
+      <div class="legend-guide-head">
+        <span class="legend-guide-title">📌 マップ上のアイコンの見方</span>
+      </div>
+      <div class="legend-guide-img">
+        <img src="メニュー1.jpg" alt="モバイルオーダー対象・プライオリティシーティング対象アイコン説明">
+      </div>
+      <p class="legend-guide-note">
+        各メニュー右側のパーク地図に表示されているマークは、<strong>「モバイルオーダー対象」</strong>または<strong>「プライオリティシーティング（事前予約）対象」</strong>の店舗を表しています。
+      </p>
     </div>
 
     <div class="section-title">
-      <h2 class="en-serif">FOOD & DRINK SPOTS</h2>
+      <h2 class="en-serif">CHRISTMAS LIMITED MENU</h2>
     </div>
 
-    <div class="info-card">
-      <div class="card-header">
-        <span class="time-tag">ルート①〜②の間</span>
-        <span class="area-tag">メディテレーニアンハーバー</span>
-      </div>
-      <div class="spot-title">🍷 リフレスコス / ザンビーニ横ワゴン</div>
-      <p class="info-desc">ハーバーからアメリカンウォーターフロントへ向かう坂道の手前。ホットワインや季節のスペシャルドリンク、スモークターキーレッグが買えます。</p>
-      <div class="location-badge">📍 場所：ソアリン方面へ向かう階段・坂の下あたり</div>
-    </div>
+    <!-- メニュー2.jpg〜メニュー18.jpg（全17アイテム） -->
+    <div class="menu-gallery" id="xmasMenuGallery"></div>
 
-    <div class="info-card">
-      <div class="card-header">
-        <span class="time-tag">ルート③（イチオシ！）</span>
-        <span class="area-tag">アメリカンウォーターフロント</span>
-      </div>
-      <div class="spot-title">🥨 ハドソンリバー・ハーベスト＆リバティ・ランディング・ダイナー</div>
-      <p class="info-desc">巨大ツリー撮影のすぐ隣！ホットドリンク、季節限定チュロス、温かいスープ系メニューが充実。カップを持ってツリー前で乾杯ショットを撮るのに最適です。</p>
-      <div class="location-badge">📍 場所：S.S.コロンビア号のすぐ横・海沿いの通り</div>
-    </div>
-
-    <div class="info-card">
-      <div class="card-header">
-        <span class="time-tag">ルート③ 屋内休憩なら</span>
-        <span class="area-tag">アメリカンウォーターフロント</span>
-      </div>
-      <div class="spot-title">🥪 ニューヨーク・デリ</div>
-      <p class="info-desc">寒くなったらここ！席数が多く回転が早いサンドウィッチ専門店。季節のスペシャルセットや温かいスープで15〜20分だけ暖を取るのに便利です。</p>
-      <div class="location-badge">📍 場所：ブロードウェイ・ミュージックシアター向かい</div>
-    </div>
-
-    <div class="info-card">
-      <div class="card-header">
-        <span class="time-tag">ルート③〜④の間</span>
-        <span class="area-tag">ポートディスカバリー</span>
-      </div>
-      <div class="spot-title">🍤 シーサイドスナック / ベイサイド・テイクアウト</div>
-      <p class="info-desc">ポンテ・ヴェッキオ（赤い橋）の手前エリア。定番の「うきわまん」や「寿司ロール」、温かいドリンクで小腹を満たしながら移動できます。</p>
-      <div class="location-badge">📍 場所：アクアトピア周辺・海沿いの通路</div>
-    </div>
-
-    <div class="info-card">
-      <div class="card-header">
-        <span class="time-tag">ルート④〜⑤の間</span>
-        <span class="area-tag">ミステリアスアイランド</span>
-      </div>
-      <div class="spot-title">🥟 ノーチラスギャレー</div>
-      <p class="info-desc">プロメテウス火山のふもと、水面すぐそばの穴場テラス席。熱々の「ギョウザドッグ」とホットドリンクで夜景を眺めながら一息つけます。</p>
-      <div class="location-badge">📍 場所：海底2万マイル近く・火山の内側の水辺</div>
-    </div>
-
-    <div class="info-card">
-      <div class="card-header">
-        <span class="time-tag">ルート⑤ ゴール付近</span>
-        <span class="area-tag">アラビアンコースト</span>
-      </div>
-      <div class="spot-title">🍛 サルタンズ・オアシス</div>
-      <p class="info-desc">宮殿の噴水前すぐ近く！温かい「チャイ」や「サルタンズ・サンデー」、マンゴー系スイーツ、カレー風味のスナックが楽しめます。</p>
-      <div class="location-badge">📍 場所：キャラバンカルーセル（2階建て回転木馬）の横</div>
-    </div>
-
-    <div class="photo-tip no-margin">
+    <div class="photo-tip no-margin" style="margin-top: 20px;">
       <span class="photo-tip-label">📱 モバイルオーダー活用のコツ</span>
-      「ニューヨーク・デリ」や「カスバ・フードコート（アラビアンコースト）」などは東京ディズニーリゾート・アプリから<strong>ディズニー・モバイルオーダー</strong>が可能。移動中に注文しておけば列に並ばず受け取れます。
+      「モバイルオーダー対象」マークが付いているお店は、東京ディズニーリゾート・アプリから移動中に事前注文が可能。列に並ばずスムーズに受け取れます！
     </div>
   </div>
 
@@ -948,13 +1075,26 @@
   </footer>
 </div>
 
+<!-- 画像拡大モーダル（ライトボックス） -->
+<div id="lightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+  <div class="lightbox-top" onclick="event.stopPropagation()">
+    <span id="lightboxTitle" class="lightbox-caption">CHRISTMAS MENU</span>
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">✕ 閉じる</button>
+  </div>
+  <div class="lightbox-img-box" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="拡大メニュー画像">
+  </div>
+</div>
+
 <script>
   const STORAGE_KEY = 'tds_night_photo_2026_checked';
   const TAB_STORAGE_KEY = 'tds_night_photo_2026_active_tab';
   const TOTAL_SPOTS = 6;
 
-  // ページ読み込み時に保存済みのチェック状態と選択タブを復元
+  // ページ読み込み時に保存済みの状態復元＆クリスマスメニュー画像（メニュー2.jpg〜メニュー18.jpg）生成
   document.addEventListener('DOMContentLoaded', () => {
+    renderXmasMenus();
+
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     saved.forEach(id => applyState(id, true));
     updateProgress();
@@ -964,6 +1104,47 @@
       switchTab(savedTab, false);
     }
   });
+
+  // メニュー2.jpg〜メニュー18.jpg を自動でカード化して並べる
+  function renderXmasMenus() {
+    const gallery = document.getElementById('xmasMenuGallery');
+    if (!gallery) return;
+
+    let html = '';
+    for (let fileNum = 2; fileNum <= 18; fileNum++) {
+      const menuIndex = fileNum - 1; // 1〜17番目
+      const paddedNum = String(menuIndex).padStart(2, '0');
+      const fileName = `メニュー${fileNum}.jpg`;
+
+      html += `
+        <div class="xmas-menu-card">
+          <div class="xmas-menu-top">
+            <span class="xmas-num-badge">🎄 MENU ${paddedNum}</span>
+            <span class="zoom-hint">🔍 タップで拡大</span>
+          </div>
+          <div class="xmas-img-frame" onclick="openLightbox('${fileName}', 'CHRISTMAS MENU ${paddedNum}')">
+            <img src="${fileName}" alt="クリスマス限定メニュー ${paddedNum}" loading="lazy">
+          </div>
+        </div>
+      `;
+    }
+    gallery.innerHTML = html;
+  }
+
+  // 画像拡大モーダルを開く・閉じる
+  function openLightbox(src, title) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxTitle').textContent = `🎄 ${title}`;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
   // 上部タブ切り替え
   function switchTab(tabId, shouldScroll = true) {
