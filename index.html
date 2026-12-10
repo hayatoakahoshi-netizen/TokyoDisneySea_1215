@@ -1698,13 +1698,22 @@
     }
   });
 
-  // 拡張子自動フォールバック（.png が無い場合に .jpg / .jpeg を試行）
+  // Mac特有の濁点文字コード（NFD/NFC）＆拡張子自動フォールバック
   function handleImgFallback(imgEl, baseName) {
     const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
-    const exts = ['.jpg', '.jpeg', '.PNG', '.JPG'];
-    if (attempt < exts.length) {
+    const nfdName = baseName.normalize('NFD');
+    const candidates = [
+      nfdName + '.png',
+      baseName + '.jpg',
+      nfdName + '.jpg',
+      baseName + '.jpeg',
+      nfdName + '.jpeg',
+      baseName + '.PNG',
+      nfdName + '.PNG'
+    ];
+    if (attempt < candidates.length) {
       imgEl.dataset.attempt = String(attempt + 1);
-      const nextSrc = baseName + exts[attempt];
+      const nextSrc = candidates[attempt];
       imgEl.src = nextSrc;
       const parentBox = imgEl.parentElement;
       if (parentBox && parentBox.getAttribute('onclick')) {
@@ -1743,7 +1752,13 @@
   // 画像拡大モーダルを開く・閉じる
   function openLightbox(src, title) {
     const lb = document.getElementById('lightbox');
-    document.getElementById('lightboxImg').src = src;
+    const lbImg = document.getElementById('lightboxImg');
+    lbImg.dataset.attempt = '0';
+    lbImg.onerror = function() {
+      const base = src.replace(/\.[^.]+$/, '');
+      handleImgFallback(lbImg, base);
+    };
+    lbImg.src = src;
     document.getElementById('lightboxTitle').textContent = title;
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
