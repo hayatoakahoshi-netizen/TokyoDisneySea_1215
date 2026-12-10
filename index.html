@@ -48,11 +48,11 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(10, 17, 34, 0.94);
+    background: rgba(10, 17, 34, 0.95);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(229, 193, 88, 0.28);
-    padding: 8px 8px 9px;
+    padding: 8px 10px 9px;
   }
 
   .top-inner {
@@ -60,36 +60,46 @@
     margin: 0 auto;
   }
 
-  /* 6タブ切り替えバー */
-  .nav-tabs {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 3px;
+  /* 縦2段構成のナビゲーションバー */
+  .nav-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     margin-bottom: 8px;
+  }
+
+  .nav-row-top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .nav-row-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
   }
 
   .nav-tab {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    padding: 6px 1px;
-    border-radius: 8px;
+    gap: 4px;
+    padding: 7px 4px;
+    border-radius: 9px;
     border: 1px solid rgba(229, 193, 88, 0.25);
-    background: rgba(255, 255, 255, 0.04);
-    color: #d1d5db;
-    font-size: 9.5px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #e5e7eb;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: -0.03em;
     white-space: nowrap;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .nav-tab span.tab-icon {
-    font-size: 13.5px;
-    line-height: 1.1;
+    font-size: 13px;
+    line-height: 1;
   }
 
   .nav-tab.active {
@@ -103,16 +113,16 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--gold-light);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     padding: 0 2px;
   }
 
   .progress-track {
     width: 100%;
-    height: 5px;
+    height: 4px;
     background: rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     overflow: hidden;
@@ -128,7 +138,7 @@
 
   header.hero {
     position: relative;
-    padding: 34px 20px 30px;
+    padding: 32px 20px 28px;
     text-align: center;
     background: radial-gradient(circle at 50% 0%, #1e3a73 0%, #0e1933 55%, var(--bg-navy) 100%);
     border-bottom: 1px solid var(--card-border);
@@ -298,7 +308,7 @@
     border-radius: 6px;
   }
 
-  /* ==================== 当日の流れ＆閉園後タブ専用デザイン ==================== */
+  /* ==================== 当日の流れ＆電車タブ専用デザイン ==================== */
   .flow-step-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -419,20 +429,21 @@
     transform: scale(0.98);
   }
 
+  /* 電車（終電）カード＆QR・ルート画像レイアウト */
   .train-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 16px;
-    padding: 16px 18px;
-    margin-bottom: 14px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
 
   .train-route-title {
-    font-size: 15.5px;
+    font-size: 16px;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .train-time-box {
@@ -443,7 +454,7 @@
     border: 1px solid rgba(229, 193, 88, 0.3);
     border-radius: 10px;
     padding: 10px 14px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .train-time-item {
@@ -464,15 +475,89 @@
 
   .train-arrow {
     color: var(--gold-light);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
   }
 
   .train-meta {
     font-size: 12px;
     color: #d1d5db;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     line-height: 1.6;
+  }
+
+  .train-media-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(229, 193, 88, 0.28);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+
+  .train-media-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .train-schedule-img {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(229, 193, 88, 0.4);
+    cursor: zoom-in;
+    margin-bottom: 12px;
+  }
+
+  .train-schedule-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .qr-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(10, 17, 34, 0.65);
+    border: 1px solid rgba(229, 193, 88, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .qr-thumb {
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 4px;
+    cursor: zoom-in;
+  }
+
+  .qr-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .qr-desc {
+    font-size: 11.5px;
+    color: #e5e7eb;
+    line-height: 1.5;
+  }
+
+  .qr-desc strong {
+    display: block;
+    color: var(--gold-light);
+    font-size: 12px;
+    margin-bottom: 2px;
   }
 
   .navitime-btn {
@@ -481,7 +566,7 @@
     justify-content: center;
     gap: 6px;
     width: 100%;
-    padding: 11px 14px;
+    padding: 12px 14px;
     border-radius: 10px;
     background: linear-gradient(135deg, #f5e1a4 0%, #e5c158 100%);
     color: #0a1122;
@@ -903,34 +988,44 @@
 </head>
 <body>
 
-<!-- 上部固定の6タブ切り替えバー＆撮影進捗バー -->
+<!-- 上部固定の縦2段タブ切り替えバー＆撮影進捗バー -->
 <div class="top-sticky">
   <div class="top-inner">
-    <nav class="nav-tabs" aria-label="ページ切り替え">
-      <button type="button" class="nav-tab active" data-target="tab-flow" onclick="switchTab('tab-flow')">
-        <span class="tab-icon">🗓️</span>
-        <span>当日の流れ</span>
-      </button>
-      <button type="button" class="nav-tab" data-target="tab-route" onclick="switchTab('tab-route')">
-        <span class="tab-icon">📸</span>
-        <span>ルート</span>
-      </button>
-      <button type="button" class="nav-tab" data-target="tab-food" onclick="switchTab('tab-food')">
-        <span class="tab-icon">🎄</span>
-        <span>食べ物</span>
-      </button>
-      <button type="button" class="nav-tab" data-target="tab-restroom" onclick="switchTab('tab-restroom')">
-        <span class="tab-icon">🚻</span>
-        <span>お手洗い</span>
-      </button>
-      <button type="button" class="nav-tab" data-target="tab-shop" onclick="switchTab('tab-shop')">
-        <span class="tab-icon">🛍️</span>
-        <span>グッズ</span>
-      </button>
-      <button type="button" class="nav-tab" data-target="tab-after" onclick="switchTab('tab-after')">
-        <span class="tab-icon">🌙</span>
-        <span>閉園後</span>
-      </button>
+    <nav class="nav-rows" aria-label="ページ切り替え">
+      <!-- 1段目（4つ） -->
+      <div class="nav-row-top">
+        <button type="button" class="nav-tab active" data-target="tab-flow" onclick="switchTab('tab-flow')">
+          <span class="tab-icon">🗓️</span>
+          <span>当日の流れ</span>
+        </button>
+        <button type="button" class="nav-tab" data-target="tab-route" onclick="switchTab('tab-route')">
+          <span class="tab-icon">📸</span>
+          <span>ルート</span>
+        </button>
+        <button type="button" class="nav-tab" data-target="tab-food" onclick="switchTab('tab-food')">
+          <span class="tab-icon">🎄</span>
+          <span>食べ物</span>
+        </button>
+        <button type="button" class="nav-tab" data-target="tab-restroom" onclick="switchTab('tab-restroom')">
+          <span class="tab-icon">🚻</span>
+          <span>お手洗い</span>
+        </button>
+      </div>
+      <!-- 2段目（3つ） -->
+      <div class="nav-row-bottom">
+        <button type="button" class="nav-tab" data-target="tab-shop" onclick="switchTab('tab-shop')">
+          <span class="tab-icon">🛍️</span>
+          <span>グッズ</span>
+        </button>
+        <button type="button" class="nav-tab" data-target="tab-after" onclick="switchTab('tab-after')">
+          <span class="tab-icon">🌙</span>
+          <span>閉園後</span>
+        </button>
+        <button type="button" class="nav-tab" data-target="tab-train" onclick="switchTab('tab-train')">
+          <span class="tab-icon">🚃</span>
+          <span>電車(終電)</span>
+        </button>
+      </div>
     </nav>
 
     <div class="progress-header">
@@ -959,7 +1054,7 @@
   <div id="tab-flow" class="tab-panel active">
     <div class="intro-box">
       <strong>🗓️ 12/15（火）アフター5 パーク内スケジュール：</strong><br>
-      17:00の入園前から、<strong>入園直後のDPA（プレミアアクセス）確保</strong>、ナイト撮影、21:00の閉園までの流れです。（閉園後の時間潰し＆終電は<strong>「🌙 閉園後」</strong>タブにまとめています）
+      17:00の入園前から、<strong>入園直後のDPA（プレミアアクセス）確保</strong>、ナイト撮影、21:00の閉園までの流れです。（閉園後の過ごし方は<strong>「🌙 閉園後」</strong>、帰りの終電は<strong>「🚃 電車(終電)」</strong>タブへ）
     </div>
 
     <div class="section-title">
@@ -1043,7 +1138,7 @@
       </ul>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
         <button type="button" class="jump-btn" style="margin-top: 0;" onclick="switchTab('tab-route')">📸 ルート詳細へ →</button>
-        <button type="button" class="jump-btn" style="margin-top: 0;" onclick="switchTab('tab-after')">🌙 閉園後・終電へ →</button>
+        <button type="button" class="jump-btn" style="margin-top: 0;" onclick="switchTab('tab-after')">🌙 閉園後プランへ →</button>
       </div>
     </div>
   </div>
@@ -1399,11 +1494,11 @@
     </div>
   </div>
 
-  <!-- ==================== タブ6：閉園後（時間潰し＆終電） ==================== -->
+  <!-- ==================== タブ6：閉園後（時間潰しスポット） ==================== -->
   <div id="tab-after" class="tab-panel">
     <div class="intro-box">
-      <strong>🌙 21:00閉園後のアフタープラン＆終電ガイド：</strong><br>
-      閉園直後の舞浜駅ホームは大変混雑します。<strong>ボン・ヴォヤージュ</strong>でお土産を見たり、<strong>イクスピアリ</strong>で温かい食事や写真シェアを楽しみながら、終電までゆったり過ごすプランです！
+      <strong>🌙 21:00閉園後のアフター＆時間潰しガイド：</strong><br>
+      閉園直後の舞浜駅ホームは大変混雑します。<strong>ボン・ヴォヤージュ</strong>でお土産を見たり、<strong>イクスピアリ</strong>で温かい食事や写真シェアを楽しみながら、ゆったり余韻を過ごすプランです！
     </div>
 
     <div class="section-title">
@@ -1456,12 +1551,21 @@
       2人で帰る方向が分かれる場合、<strong>読売ランド前駅方面の終電（22:53発）</strong>が約50分早いため、<strong>22:15頃</strong>を目安にイクスピアリを出発すると安心です。
     </div>
 
-    <!-- 終電＆NAVITIMEセクション -->
+    <button type="button" class="jump-btn" onclick="switchTab('tab-train')">🚃 「電車(終電)」タブで時刻・QRコードを見る →</button>
+  </div>
+
+  <!-- ==================== タブ7：電車（終電・画像＆QR付き） ==================== -->
+  <div id="tab-train" class="tab-panel">
+    <div class="intro-box">
+      <strong>🚃 2026年12月15日（火）舞浜駅発 終電ガイド：</strong><br>
+      それぞれの方面の終電時刻・乗り換え一覧画像・NAVITIME直通QRコードです。<strong>画像やQRコードはタップで拡大</strong>できます！
+    </div>
+
     <div class="section-title">
       <h2 class="en-serif">LAST TRAINS (2026.12.15)</h2>
     </div>
 
-    <!-- 読売ランド前駅方面 -->
+    <!-- ① 読売ランド前駅方面 -->
     <div class="train-card">
       <div class="card-header">
         <span class="time-tag">小田急小田原線 方面</span>
@@ -1483,12 +1587,34 @@
         経由例：舞浜 →（JR武蔵野線）→ 新松戸 →（常磐線・千代田線直通）→ 代々木上原 →（小田急線）→ 読売ランド前<br>
         ※22:30頃までに舞浜駅を出られると、新宿・新木場経由で約1時間15〜30分で帰宅できます。
       </p>
+
+      <!-- アップロード画像：読売ランドルート＆QRコード -->
+      <div class="train-media-box">
+        <div class="train-media-label">
+          <span>📋 検索結果一覧（舞浜 → 読売ランド前）</span>
+          <span>🔍 タップで拡大</span>
+        </div>
+        <div class="train-schedule-img" onclick="openLightbox('読売ランド.png', '🚃 舞浜 → 読売ランド前 終電一覧')">
+          <img src="読売ランド.png" alt="舞浜から読売ランド前への電車時刻表" onerror="handleImgFallback(this, '読売ランド')">
+        </div>
+
+        <div class="qr-row">
+          <div class="qr-thumb" onclick="openLightbox('読売ランド_QR.png', '📱 読売ランド前方面 NAVITIME QRコード')">
+            <img src="読売ランド_QR.png" alt="読売ランド前方面 QRコード" onerror="handleImgFallback(this, '読売ランド_QR')">
+          </div>
+          <div class="qr-desc">
+            <strong>📱 相手のスマホで読み取り用QR</strong>
+            カメラで読み取るとNAVITIMEの「12/15 舞浜→読売ランド前（終電）」ページがそのまま開きます。（タップで拡大）
+          </div>
+        </div>
+      </div>
+
       <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E8%AA%AD%E5%A3%B2%E3%83%A9%E3%83%B3%E3%83%89%E5%89%8D&dnvStationCode=00006993&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
-        🚆 NAVITIMEで12/15の終電を見る（読売ランド前）
+        🚆 NAVITIMEで12/15の終電を開く（読売ランド前）
       </a>
     </div>
 
-    <!-- 大山駅方面 -->
+    <!-- ② 大山駅方面 -->
     <div class="train-card">
       <div class="card-header">
         <span class="time-tag">東武東上線 方面</span>
@@ -1509,8 +1635,30 @@
       <p class="train-meta">
         経由例：舞浜 →（JR京葉線）→ 東京 →（東京メトロ丸ノ内線）→ 池袋 →（東武東上線）→ 大山
       </p>
+
+      <!-- アップロード画像：大山ルート＆QRコード -->
+      <div class="train-media-box">
+        <div class="train-media-label">
+          <span>📋 検索結果一覧（舞浜 → 大山）</span>
+          <span>🔍 タップで拡大</span>
+        </div>
+        <div class="train-schedule-img" onclick="openLightbox('大山.png', '🚃 舞浜 → 大山（東京都） 終電一覧')">
+          <img src="大山.png" alt="舞浜から大山への電車時刻表" onerror="handleImgFallback(this, '大山')">
+        </div>
+
+        <div class="qr-row">
+          <div class="qr-thumb" onclick="openLightbox('大山_QR.png', '📱 大山駅方面 NAVITIME QRコード')">
+            <img src="大山_QR.png" alt="大山駅方面 QRコード" onerror="handleImgFallback(this, '大山_QR')">
+          </div>
+          <div class="qr-desc">
+            <strong>📱 相手のスマホで読み取り用QR</strong>
+            カメラで読み取るとNAVITIMEの「12/15 舞浜→大山（終電）」ページがそのまま開きます。（タップで拡大）
+          </div>
+        </div>
+      </div>
+
       <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E5%A4%A7%E5%B1%B1%28%E6%9D%B1%E4%BA%AC%E9%83%BD%29&dnvStationCode=00005618&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
-        🚆 NAVITIMEで12/15の終電を見る（大山駅）
+        🚆 NAVITIMEで12/15の終電を開く（大山駅）
       </a>
     </div>
   </div>
@@ -1549,6 +1697,22 @@
       switchTab(savedTab, false);
     }
   });
+
+  // 拡張子自動フォールバック（.png が無い場合に .jpg / .jpeg を試行）
+  function handleImgFallback(imgEl, baseName) {
+    const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
+    const exts = ['.jpg', '.jpeg', '.PNG', '.JPG'];
+    if (attempt < exts.length) {
+      imgEl.dataset.attempt = String(attempt + 1);
+      const nextSrc = baseName + exts[attempt];
+      imgEl.src = nextSrc;
+      const parentBox = imgEl.parentElement;
+      if (parentBox && parentBox.getAttribute('onclick')) {
+        const currentClick = parentBox.getAttribute('onclick');
+        parentBox.setAttribute('onclick', currentClick.replace(/'[^']+'/, `'${nextSrc}'`));
+      }
+    }
+  }
 
   // メニュー2.jpg〜メニュー18.jpg を自動でカード化して並べる
   function renderXmasMenus() {
