@@ -265,6 +265,15 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
   }
 
+  .map-img-wrap.zoomable {
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+  }
+
+  .map-img-wrap.zoomable:active {
+    transform: scale(0.99);
+  }
+
   .map-img-wrap img {
     display: block;
     width: 100%;
@@ -378,7 +387,7 @@
   .zoom-hint {
     font-size: 11px;
     color: var(--gold-light);
-    opacity: 0.85;
+    opacity: 0.9;
   }
 
   .xmas-img-frame {
@@ -707,7 +716,7 @@
       </button>
       <button type="button" class="nav-tab" data-target="tab-restroom" onclick="switchTab('tab-restroom')">
         <span class="tab-icon">🚻</span>
-        <span>トイレ</span>
+        <span>お手洗い</span>
       </button>
       <button type="button" class="nav-tab" data-target="tab-shop" onclick="switchTab('tab-shop')">
         <span class="tab-icon">🛍️</span>
@@ -753,7 +762,7 @@
         <span>🗺️ パーク全体ルート（時計回り）</span>
         <span class="route-flow">① → ② → ③ → ④ → ⑤ → ⑥</span>
       </div>
-      <div class="map-img-wrap">
+      <div class="map-img-wrap zoomable" onclick="openLightbox('IMG_0939.jpeg', '🗺️ パーク全体ルートマップ')">
         <img src="IMG_0939.jpeg" alt="東京ディズニーシー ナイトフォト全体ルートマップ">
       </div>
       <div class="map-legend">
@@ -941,15 +950,33 @@
     </div>
   </div>
 
-  <!-- ==================== タブ3：トイレ位置 ==================== -->
+  <!-- ==================== タブ3：お手洗い位置 ==================== -->
   <div id="tab-restroom" class="tab-panel">
+    <div class="section-title" style="margin-top: 22px;">
+      <h2 class="en-serif">RESTROOM MAP</h2>
+    </div>
+
+    <!-- お手洗いマップ画像（一番上に配置＆タップで全画面拡大） -->
+    <div class="map-card">
+      <div class="map-caption">
+        <span>🚻 パーク全体 お手洗い場所マップ</span>
+        <span class="zoom-hint">🔍 タップで拡大</span>
+      </div>
+      <div class="map-img-wrap zoomable" onclick="openLightbox('お手洗い_場所.jpg', '🚻 ディズニーシー お手洗いマップ')">
+        <img src="お手洗い_場所.jpg" alt="東京ディズニーシー お手洗い場所マップ">
+      </div>
+      <div class="map-legend">
+        <span>📍 <strong>ピンクのピン</strong>がお手洗いの位置です。画像をタップすると拡大してルート近くのピンを確認できます。</span>
+      </div>
+    </div>
+
     <div class="intro-box">
-      <strong>🚻 撮影ルート順・トイレ早見表：</strong><br>
-      12月の夜は冷えやすく、花火前後（20:15〜20:45）はハーバー周辺のトイレが混み合います。<strong>移動のついでに空いている穴場トイレ</strong>に寄るのがスムーズです！
+      <strong>🚻 撮影ルート順・お手洗い早見表：</strong><br>
+      12月の夜は冷えやすく、花火前後（20:15〜20:45）はハーバー周辺のお手洗いが混み合います。<strong>移動のついでに空いている穴場</strong>に寄るのがスムーズです！
     </div>
 
     <div class="section-title">
-      <h2 class="en-serif">RESTROOM LOCATIONS</h2>
+      <h2 class="en-serif">ROUTE GUIDE</h2>
     </div>
 
     <div class="info-card">
@@ -958,7 +985,7 @@
         <span class="area-tag">ディズニーシー・プラザ</span>
       </div>
       <div class="spot-title">🌍 地球儀（アクアスフィア）の左右両サイド</div>
-      <p class="info-desc">入園ゲートを通ってすぐ、地球儀の広場を囲む建物の左右両側に大きなトイレがあります。入園直後と退園前のタイミングに便利です。</p>
+      <p class="info-desc">入園ゲートを通ってすぐ、地球儀の広場を囲む建物の左右両側に大きなお手洗いがあります。入園直後と退園前のタイミングに便利です。</p>
       <div class="location-badge">📍 目印：チケットブースを抜けて地球儀の左右奥</div>
     </div>
 
@@ -968,7 +995,7 @@
         <span class="area-tag">アメリカンウォーターフロント</span>
       </div>
       <div class="spot-title">🗽 ウォーターフロントパーク横 ＆ タワー・オブ・テラー横</div>
-      <p class="info-desc">S.S.コロンビア号の巨大ツリーから徒歩1〜2分。特に<strong>ウォーターフロントパークの奥（タワー・オブ・テラー側）</strong>のトイレは個室数が多く比較的スムーズです。</p>
+      <p class="info-desc">S.S.コロンビア号の巨大ツリーから徒歩1〜2分。特に<strong>ウォーターフロントパークの奥（タワー・オブ・テラー側）</strong>のお手洗いは個室数が多く比較的スムーズです。</p>
       <div class="location-badge">📍 目印：ニューヨーク・デリと公園の間 / タワテラ左側</div>
     </div>
 
@@ -978,7 +1005,7 @@
         <span class="area-tag">ハーバー〜ポートディスカバリー</span>
       </div>
       <div class="spot-title">🌉 ポンテ・ヴェッキオ下 ＆ アクアトピア横</div>
-      <p class="info-desc">ハーバー正面のトイレは混雑しますが、<strong>赤い橋（ポンテ・ヴェッキオ）を渡った先</strong>や<strong>ポートディスカバリー側</strong>のトイレは夜は空いていることが多い穴場です。</p>
+      <p class="info-desc">ハーバー正面のお手洗いは混雑しますが、<strong>赤い橋（ポンテ・ヴェッキオ）を渡った先</strong>や<strong>ポートディスカバリー側</strong>のお手洗いは夜は空いていることが多い穴場です。</p>
       <div class="location-badge">📍 目印：ホライズンベイ・レストラン近く / 橋のたもと</div>
     </div>
 
@@ -1078,11 +1105,11 @@
 <!-- 画像拡大モーダル（ライトボックス） -->
 <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
   <div class="lightbox-top" onclick="event.stopPropagation()">
-    <span id="lightboxTitle" class="lightbox-caption">CHRISTMAS MENU</span>
+    <span id="lightboxTitle" class="lightbox-caption">IMAGE PREVIEW</span>
     <button type="button" class="lightbox-close" onclick="closeLightbox()">✕ 閉じる</button>
   </div>
   <div class="lightbox-img-box" onclick="event.stopPropagation()">
-    <img id="lightboxImg" src="" alt="拡大メニュー画像">
+    <img id="lightboxImg" src="" alt="拡大画像">
   </div>
 </div>
 
@@ -1122,7 +1149,7 @@
             <span class="xmas-num-badge">🎄 MENU ${paddedNum}</span>
             <span class="zoom-hint">🔍 タップで拡大</span>
           </div>
-          <div class="xmas-img-frame" onclick="openLightbox('${fileName}', 'CHRISTMAS MENU ${paddedNum}')">
+          <div class="xmas-img-frame" onclick="openLightbox('${fileName}', '🎄 CHRISTMAS MENU ${paddedNum}')">
             <img src="${fileName}" alt="クリスマス限定メニュー ${paddedNum}" loading="lazy">
           </div>
         </div>
@@ -1135,7 +1162,7 @@
   function openLightbox(src, title) {
     const lb = document.getElementById('lightbox');
     document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightboxTitle').textContent = `🎄 ${title}`;
+    document.getElementById('lightboxTitle').textContent = title;
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
