@@ -307,6 +307,216 @@
     border-radius: 6px;
   }
 
+  /* ==================== お手洗いスマートナビ（GPS＆現在地フィルター） ==================== */
+  .smart-navi-card {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(17, 27, 51, 0.94));
+    border: 1.5px solid rgba(52, 211, 153, 0.45);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .smart-navi-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #6ee7b7;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .smart-navi-sub {
+    font-size: 12px;
+    color: #d1d5db;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .gps-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+    color: #062118;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s ease;
+  }
+
+  .gps-btn:active {
+    transform: scale(0.98);
+  }
+
+  .gps-results {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gps-item {
+    background: rgba(10, 17, 34, 0.85);
+    border: 1px solid rgba(110, 231, 183, 0.35);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .gps-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    gap: 6px;
+  }
+
+  .gps-rank {
+    font-size: 11px;
+    font-weight: 700;
+    color: #062118;
+    background: #6ee7b7;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .gps-dist {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .gps-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .gps-hint {
+    font-size: 12px;
+    color: #d1d5db;
+    margin-bottom: 8px;
+  }
+
+  .gmap-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(59, 130, 246, 0.22);
+    border: 1px solid rgba(96, 165, 250, 0.5);
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* ワンタップ現在地目線ガイド */
+  .spot-selector-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  }
+
+  .spot-selector-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .spot-chip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .spot-chip {
+    padding: 9px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(229, 193, 88, 0.35);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f3f4f6;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .spot-chip.active {
+    background: linear-gradient(135deg, #f5e1a4 0%, #e5c158 100%);
+    color: #0a1122;
+    border-color: #f5e1a4;
+  }
+
+  .eye-level-box {
+    display: none;
+    margin-top: 12px;
+    background: rgba(229, 193, 88, 0.1);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 14px;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .eye-level-box.show {
+    display: block;
+  }
+
+  .eye-level-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .eye-level-dir {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+    background: rgba(10, 17, 34, 0.7);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+
+  .stall-badge-green {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #062118;
+    background: #34d399;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .stall-badge-orange {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #271502;
+    background: #fbbf24;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
   /* ==================== 当日の流れ＆電車タブ専用デザイン ==================== */
   .flow-step-card {
     background: var(--card-bg);
@@ -1346,13 +1556,47 @@
     </div>
   </div>
 
-  <!-- ==================== タブ4：お手洗い位置 ==================== -->
+  <!-- ==================== タブ4：お手洗い位置（GPS＆目線ナビ搭載） ==================== -->
   <div id="tab-restroom" class="tab-panel">
-    <div class="section-title" style="margin-top: 22px;">
+
+    <!-- 革新機能①：GPS最寄り自動ナビ -->
+    <div class="smart-navi-card">
+      <div class="smart-navi-title">📍 今すぐ行ける！GPS最寄りお手洗いナビ</div>
+      <p class="smart-navi-sub">
+        暗い園内で地図を見る必要なし！ボタンを押すと現在地から<strong>一番近いお手洗いTOP3（徒歩分数・個室数・穴場度）</strong>を自動表示します。
+      </p>
+      <button type="button" class="gps-btn" onclick="findNearestRestrooms()">
+        🧭 現在地から一番近いお手洗いを調べる
+      </button>
+      <div id="gpsStatus" style="font-size: 11.5px; color: #a7f3d0; margin-top: 8px; display: none;"></div>
+      <div id="gpsResults" class="gps-results"></div>
+    </div>
+
+    <!-- 革新機能②：「今どこにいる？」ワンタップ目線ガイド -->
+    <div class="spot-selector-card">
+      <div class="spot-selector-title">👀 目の前のスポットから即答（GPS不要）</div>
+      <p style="font-size: 12px; color: #d1d5db;">今一番近くにある撮影スポットをタップすると、<strong>夜の目線での具体的な進み方</strong>が出ます。</p>
+      <div class="spot-chip-grid">
+        <button type="button" class="spot-chip" onclick="selectEyeSpot('spot1', this)">① 25周年ツリー・地球儀</button>
+        <button type="button" class="spot-chip" onclick="selectEyeSpot('spot2', this)">② 豪華客船・巨大ツリー</button>
+        <button type="button" class="spot-chip" onclick="selectEyeSpot('spot3', this)">③ ニューヨーク・デリ周辺</button>
+        <button type="button" class="spot-chip" onclick="selectEyeSpot('spot4', this)">④ 赤い橋（ポンテ・ヴェッキオ）</button>
+        <button type="button" class="spot-chip" onclick="selectEyeSpot('spot5', this)">⑤ アラビアン宮殿の噴水</button>
+        <button type="button" class="spot-chip" onclick="selectEyeSpot('spot6', this)">⑥ ハーバー（花火鑑賞エリア）</button>
+      </div>
+
+      <div id="eyeLevelResult" class="eye-level-box">
+        <div id="eyeLevelHead" class="eye-level-head"></div>
+        <div id="eyeLevelDir" class="eye-level-dir"></div>
+        <div id="eyeLevelBadge"></div>
+      </div>
+    </div>
+
+    <!-- 全体マップ（補助用） -->
+    <div class="section-title">
       <h2 class="en-serif">RESTROOM MAP</h2>
     </div>
 
-    <!-- お手洗いマップ画像（一番上に配置＆タップで全画面拡大） -->
     <div class="map-card">
       <div class="map-caption">
         <span>🚻 パーク全体 お手洗い場所マップ</span>
@@ -1362,67 +1606,63 @@
         <img src="お手洗い_場所.jpg" alt="東京ディズニーシー お手洗い場所マップ">
       </div>
       <div class="map-legend">
-        <span>📍 <strong>ピンクのピン</strong>がお手洗いの位置です。画像をタップすると拡大してルート近くのピンを確認できます。</span>
+        <span>📍 <strong>ピンクのピン</strong>がお手洗いの位置です（タップで拡大）。</span>
       </div>
     </div>
 
-    <div class="intro-box">
-      <strong>🚻 撮影ルート順・お手洗い早見表：</strong><br>
-      12月の夜は冷えやすく、花火前後（20:15〜20:45）はハーバー周辺のお手洗いが混み合います。<strong>移動のついでに空いている穴場</strong>に寄るのがスムーズです！
-    </div>
-
+    <!-- 個室数＆混雑回避レーダー一覧 -->
     <div class="section-title">
-      <h2 class="en-serif">ROUTE GUIDE</h2>
+      <h2 class="en-serif">CAPACITY & ROUTE GUIDE</h2>
     </div>
 
     <div class="info-card">
       <div class="card-header">
         <span class="time-tag">① エントランス付近</span>
-        <span class="area-tag">ディズニーシー・プラザ</span>
+        <span class="stall-badge-green">19基 / 18基（大型・回転速い）</span>
       </div>
-      <div class="spot-title">🌍 地球儀（アクアスフィア）の左右両サイド</div>
-      <p class="info-desc">入園ゲートを通ってすぐ、地球儀の広場を囲む建物の左右両側に大きなお手洗いがあります。入園直後と退園前のタイミングに便利です。</p>
-      <div class="location-badge">📍 目印：チケットブースを抜けて地球儀の左右奥</div>
+      <div class="spot-title">🌍 メインエントランス左右（地球儀の両サイド）</div>
+      <p class="info-desc">地球儀を背にして左右の建物内にそれぞれ19基・18基の大型お手洗いがあります。入園直後と退園前に便利です。</p>
+      <div class="location-badge">📍 夜の目印：チケットブース側アーケードの左右奥</div>
     </div>
 
     <div class="info-card">
       <div class="card-header">
         <span class="time-tag">②〜③ アメフロ周辺（おすすめ！）</span>
-        <span class="area-tag">アメリカンウォーターフロント</span>
+        <span class="stall-badge-green">19基（穴場・おすすめ）</span>
       </div>
-      <div class="spot-title">🗽 ウォーターフロントパーク横 ＆ タワー・オブ・テラー横</div>
-      <p class="info-desc">S.S.コロンビア号の巨大ツリーから徒歩1〜2分。特に<strong>ウォーターフロントパークの奥（タワー・オブ・テラー側）</strong>のお手洗いは個室数が多く比較的スムーズです。</p>
-      <div class="location-badge">📍 目印：ニューヨーク・デリと公園の間 / タワテラ左側</div>
+      <div class="spot-title">🗽 レールウェイ高架下（19基）＆ タワー・オブ・テラー左（14基）</div>
+      <p class="info-desc">S.S.コロンビア号の巨大ツリーからは、高架鉄道（エレクトリックレールウェイ）の下にある<strong>19基の大型トイレ</strong>が個室数が多くスムーズです。</p>
+      <div class="location-badge">📍 夜の目印：光る高架レールの真下（ニューヨーク・デリ近く）</div>
     </div>
 
     <div class="info-card">
       <div class="card-header">
-        <span class="time-tag">④ 橋の前後（穴場！）</span>
-        <span class="area-tag">ハーバー〜ポートディスカバリー</span>
+        <span class="time-tag">④ 赤い橋の前後（超穴場！）</span>
+        <span class="stall-badge-green">18基 / 22基（空いている穴場）</span>
       </div>
-      <div class="spot-title">🌉 ポンテ・ヴェッキオ下 ＆ アクアトピア横</div>
-      <p class="info-desc">ハーバー正面のお手洗いは混雑しますが、<strong>赤い橋（ポンテ・ヴェッキオ）を渡った先</strong>や<strong>ポートディスカバリー側</strong>のお手洗いは夜は空いていることが多い穴場です。</p>
-      <div class="location-badge">📍 目印：ホライズンベイ・レストラン近く / 橋のたもと</div>
+      <div class="spot-title">🌉 フォートレス左（18基）＆ ハンガーステージ左（22基）</div>
+      <p class="info-desc">ハーバー正面は混みますが、<strong>赤い橋（ポンテ・ヴェッキオ）を渡りきった先のポートディスカバリー側（22基）</strong>は夜でも非常に空いている穴場です。</p>
+      <div class="location-badge">📍 夜の目印：橋を渡って左へ進み、緑の屋根の建物横</div>
     </div>
 
     <div class="info-card">
       <div class="card-header">
         <span class="time-tag">⑤ アラビアンコースト</span>
-        <span class="area-tag">アラビアンコースト</span>
+        <span class="stall-badge-green">17基 / 24基（パーク最大）</span>
       </div>
-      <div class="spot-title">🕌 カスバ・フードコート横 ＆ マーメイドラグーン入口側</div>
-      <p class="info-desc">夜の宮殿撮影の前後ならここ。花火（20:30）の前に一度寄っておくと、後半のハーバー戻りで並ばずに済みます。</p>
-      <div class="location-badge">📍 目印：カレー屋さん（カスバ）のすぐ隣・通路奥</div>
+      <div class="spot-title">🕌 シンドバッド右（17基）＆ マーメイドラグーン入口（24基）</div>
+      <p class="info-desc">宮殿の噴水広場からは、シンドバッド右横（17基）か、トンネルを抜けてすぐの<strong>マーメイドラグーン入口（パーク最大24基）</strong>が圧倒的に早いです。</p>
+      <div class="location-badge">📍 夜の目印：宮殿広場から光る貝殻の城（マーメイド）方面へ</div>
     </div>
 
     <div class="info-card">
       <div class="card-header">
         <span class="time-tag">⑥ フィナーレ・ハーバー周辺</span>
-        <span class="area-tag">メディテレーニアンハーバー</span>
+        <span class="stall-badge-green">19基 × 2か所</span>
       </div>
-      <div class="spot-title">⛵ ザンビーニ・ブラザーズ・リストランテ横 ＆ カフェ・ポルトフィーノ横</div>
-      <p class="info-desc">ハーバーの左右両側にあります。ショー・花火終了直後は行列ができるため、<strong>20:15の演出が始まる前</strong>に済ませておくのが鉄則です。</p>
-      <div class="location-badge">📍 目印：ミラコスタ通りを抜けてすぐ左右の建物内</div>
+      <div class="spot-title">⛵ ザンビーニ横（19基）＆ ヴェネツィアン・ゴンドラ向かい（19基）</div>
+      <p class="info-desc">花火終了直後は行列ができるため、<strong>20:15の演出が始まる前</strong>に済ませておくのが鉄則です。</p>
+      <div class="location-badge">📍 夜の目印：ミラコスタ通りを抜けてすぐ左右の建物内</div>
     </div>
   </div>
 
@@ -1681,6 +1921,59 @@
   const TAB_STORAGE_KEY = 'tds_night_photo_2026_active_tab';
   const TOTAL_SPOTS = 6;
 
+  // パーク内全15か所のお手洗い座標・個室数・夜間目線ヒント
+  const TDS_RESTROOMS = [
+    { name: 'メインエントランス左', stalls: 19, lat: 35.62725, lng: 139.88885, hint: '地球儀を背にして左手（チケットブース側アーケード奥）' },
+    { name: 'メインエントランス右', stalls: 18, lat: 35.62670, lng: 139.88785, hint: '地球儀を背にして右手（団体チケットブース側奥）' },
+    { name: 'ヴェネツィアン・ゴンドラ向かい', stalls: 19, lat: 35.62675, lng: 139.88660, hint: 'ゴンドラ乗り場近くの階段を上がった通路奥' },
+    { name: 'ザンビーニ＆ポルトフィーノ間', stalls: 19, lat: 35.62510, lng: 139.88685, hint: 'ミラコスタ通りを抜けてすぐ右手の建物内' },
+    { name: 'タワー・オブ・テラー左', stalls: 14, lat: 35.62535, lng: 139.88985, hint: 'タワテラ正面に向かって左側の建物（公園側）' },
+    { name: 'レールウェイ高架下（おすすめ）', stalls: 19, lat: 35.62580, lng: 139.88845, hint: '光る高架レールの真下（ニューヨーク・デリすぐ近く）' },
+    { name: 'ケープコッド・クックオフ左', stalls: 14, lat: 35.62520, lng: 139.88575, hint: '赤い灯台へ向かう手前、クックオフ建物の左側' },
+    { name: 'フォートレス左', stalls: 18, lat: 35.62555, lng: 139.88480, hint: '要塞（フォートレス）の火山側通路の左手前' },
+    { name: 'ホライズンベイ・レストラン左', stalls: 15, lat: 35.62465, lng: 139.88340, hint: 'アクアトピア横、ホライズンベイ入口の左側' },
+    { name: 'ハンガーステージ左（穴場22基）', stalls: 22, lat: 35.62445, lng: 139.88255, hint: '緑の屋根の建物左横（夜は空いている超穴場）' },
+    { name: 'センター・オブ・ジ・アース通路付近', stalls: 21, lat: 35.62560, lng: 139.88355, hint: '火山内部からマーメイドラグーンへ抜ける通路途中の左側' },
+    { name: 'ラグーンショップ出入口（最大24基）', stalls: 24, lat: 35.62535, lng: 139.88195, hint: '光る貝殻の城（トリトンズ・キングダム）入口すぐ横' },
+    { name: 'キャラバンカルーセル右', stalls: 15, lat: 35.62660, lng: 139.88115, hint: '2階建てメリーゴーランドの右手奥' },
+    { name: 'シンドバッド右', stalls: 17, lat: 35.62585, lng: 139.88035, hint: '宮殿広場からシンドバッド入口の右側' },
+    { name: 'インディ・ジョーンズ右', stalls: 21, lat: 35.62435, lng: 139.88065, hint: 'ピラミッド（インディ）正面に向かって右側' }
+  ];
+
+  // 撮影スポット別・夜の目線ナビデータ
+  const EYE_LEVEL_GUIDES = {
+    spot1: {
+      title: '① 25周年ツリー・地球儀周辺からの最短ルート',
+      dir: '25周年ツリーを背にして【地球儀側へ戻り、右手のアーケード奥】へ徒歩1分！',
+      badge: '🟢 メインエントランス左（19基・回転速い）'
+    },
+    spot2: {
+      title: '② 豪華客船（S.S.コロンビア号）巨大ツリーからの最短ルート',
+      dir: '巨大ツリーを背にして公園を突っ切り、【光る高架鉄道（レールウェイ）の真下】へ徒歩2分！',
+      badge: '🟢 レールウェイ高架下（19基・大型でおすすめ）'
+    },
+    spot3: {
+      title: '③ ニューヨーク・デリ周辺からの最短ルート',
+      dir: 'ニューヨーク・デリを背にして左斜め前、【高架レールの真下】へ徒歩30秒！',
+      badge: '🟢 レールウェイ高架下（19基・すぐ目の前）'
+    },
+    spot4: {
+      title: '④ 赤い橋（ポンテ・ヴェッキオ）からの最短ルート',
+      dir: '橋をポートディスカバリー側へ渡りきり、【そのまま左へ真っすぐ1分（緑の屋根の建物横）】！',
+      badge: '🟢 ハンガーステージ左（22基・夜でも空いている超穴場）'
+    },
+    spot5: {
+      title: '⑤ アラビアン宮殿の噴水からの最短ルート',
+      dir: '噴水から【光る貝殻の城（マーメイドラグーン入口）方面】へトンネルを抜けてすぐ右へ徒歩2分！',
+      badge: '🟢 ラグーンショップ出入口（24基・パーク最大＆最速）'
+    },
+    spot6: {
+      title: '⑥ ハーバー（花火鑑賞エリア）からの最短ルート',
+      dir: '海（火山）を背にして【ミラコスタ通り入口のすぐ右手（ザンビーニ横）】へ徒歩1分！（※20:15前に行くのが鉄則）',
+      badge: '🟢 ザンビーニ＆ポルトフィーノ間（19基）'
+    }
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     renderXmasMenus();
 
@@ -1693,6 +1986,87 @@
       switchTab(savedTab, false);
     }
   });
+
+  // GPS最寄り検索機能
+  function findNearestRestrooms() {
+    const statusEl = document.getElementById('gpsStatus');
+    const resultsEl = document.getElementById('gpsResults');
+
+    if (!navigator.geolocation) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = '⚠️ お使いのブラウザは位置情報に対応していません。下の「目の前のスポットから即答」をご利用ください。';
+      return;
+    }
+
+    statusEl.style.display = 'block';
+    statusEl.textContent = '📡 現在地を取得中...';
+    resultsEl.innerHTML = '';
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const userLat = pos.coords.latitude;
+        const userLng = pos.coords.longitude;
+
+        const sorted = TDS_RESTROOMS.map(item => {
+          const dist = calcDistanceMeters(userLat, userLng, item.lat, item.lng);
+          return { ...item, dist };
+        }).sort((a, b) => a.dist - b.dist);
+
+        const top3 = sorted.slice(0, 3);
+        statusEl.textContent = `✅ 現在地から近い順に3件表示中（誤差約${Math.round(pos.coords.accuracy)}m）`;
+
+        resultsEl.innerHTML = top3.map((r, idx) => {
+          const walkMin = Math.max(1, Math.round(r.dist / 65));
+          const distLabel = r.dist >= 1000 ? `${(r.dist / 1000).toFixed(1)}km` : `約${Math.round(r.dist)}m`;
+          const capacityTag = r.stalls >= 17 ? `🟢 ${r.stalls}基（大型）` : `🟡 ${r.stalls}基`;
+          const gmapUrl = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}&travelmode=walking`;
+
+          return `
+            <div class="gps-item">
+              <div class="gps-item-top">
+                <span class="gps-rank">第${idx + 1}候補・徒歩約${walkMin}分</span>
+                <span class="gps-dist">${distLabel} / ${capacityTag}</span>
+              </div>
+              <div class="gps-name">🚻 ${r.name}</div>
+              <div class="gps-hint">👀 ${r.hint}</div>
+              <a class="gmap-link-btn" href="${gmapUrl}" target="_blank" rel="noopener noreferrer">
+                🗺️ Googleマップでここへ徒歩案内
+              </a>
+            </div>
+          `;
+        }).join('');
+      },
+      (err) => {
+        statusEl.textContent = '⚠️ 位置情報の許可がオフになっています。すぐ下の「目の前のスポットから即答」ボタンをタップしてください！';
+      },
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 10000 }
+    );
+  }
+
+  function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = deg => deg * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  // 「今どこにいる？」目線ガイド切り替え
+  function selectEyeSpot(spotKey, btnEl) {
+    document.querySelectorAll('.spot-chip').forEach(c => c.classList.remove('active'));
+    btnEl.classList.add('active');
+
+    const data = EYE_LEVEL_GUIDES[spotKey];
+    if (!data) return;
+
+    document.getElementById('eyeLevelHead').textContent = data.title;
+    document.getElementById('eyeLevelDir').textContent = data.dir;
+    document.getElementById('eyeLevelBadge').innerHTML = `<span class="stall-badge-green">${data.badge}</span>`;
+    document.getElementById('eyeLevelResult').classList.add('show');
+  }
 
   function renderXmasMenus() {
     const gallery = document.getElementById('xmasMenuGallery');
