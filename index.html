@@ -980,11 +980,6 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
 
-  .train-card.tbd-card {
-    border: 1.5px dashed rgba(229, 193, 88, 0.45);
-    background: rgba(17, 27, 51, 0.65);
-  }
-
   .train-route-title {
     font-size: 16px;
     font-weight: 700;
@@ -2039,17 +2034,17 @@
 
     <div class="photo-tip">
       <span class="photo-tip-label">⏰ 解散時間の目安（重要！）</span>
-      3人で帰る方向が分かれる場合、<strong>読売ランド前駅方面の終電（22:53発）</strong>が早いため、<strong>22:15頃</strong>を目安にイクスピアリを出発すると安心です。
+      3人で帰る方向が分かれる場合、<strong>読売ランド前駅方面の終電（22:53発）</strong>が一番早いため、<strong>22:15〜22:25頃</strong>を目安にイクスピアリを出発すると全員安心して帰れます。
     </div>
 
     <button type="button" class="jump-btn" onclick="switchTab('tab-train')">🚃 「電車(終電)」タブで3人分の時刻を見る →</button>
   </div>
 
-  <!-- ==================== タブ7：電車（終電・3人分対応） ==================== -->
+  <!-- ==================== タブ7：電車（終電・3人分完備） ==================== -->
   <div id="tab-train" class="tab-panel">
     <div class="intro-box">
       <strong>🚃 2026年12月15日（火）舞浜駅発 終電ガイド（3人分）：</strong><br>
-      それぞれの方面の終電時刻・乗り換え一覧画像・NAVITIME直通QRコードです。<strong>画像やQRコードはタップで拡大</strong>できます！（3人目は駅確定後に追加予定）
+      3人それぞれの方面の終電時刻・乗り換え一覧画像・NAVITIME直通QRコードです。<strong>画像やQRコードはタップで拡大</strong>できます！
     </div>
 
     <div class="section-title">
@@ -2151,16 +2146,52 @@
       </a>
     </div>
 
-    <!-- ③ 3人目：終電未確定（後日追加枠） -->
-    <div class="train-card tbd-card">
+    <!-- ③ 3人目：鶴ヶ峰駅方面 -->
+    <div class="train-card">
       <div class="card-header">
-        <span class="time-tag">👤 3人目｜終電ルート（準備中）</span>
-        <span class="area-tag">後日追加予定</span>
+        <span class="time-tag">👤 3人目｜相鉄本線 方面</span>
+        <span class="area-tag">下の画像・QRで終電確認</span>
       </div>
-      <div class="train-route-title">🏠 舞浜駅 → 目的地駅（未確定・あとで追加）</div>
-      <p class="train-meta" style="margin-bottom: 0;">
-        3人目の最寄り駅・路線が確定次第、ここに終電時刻・乗り換え一覧画像・NAVITIME直通リンク＆QRコードを追加します。
+      <div class="train-route-title">🏠 舞浜駅 → 鶴ヶ峰駅（平日終電）</div>
+      <div class="train-time-box">
+        <div class="train-time-item">
+          <span class="train-time-label">舞浜駅 発</span>
+          <span class="train-time-val">画像参照</span>
+        </div>
+        <span class="train-arrow">── 横浜・西谷経由 ──▶</span>
+        <div class="train-time-item" style="text-align: right;">
+          <span class="train-time-label">鶴ヶ峰駅 着</span>
+          <span class="train-time-val">画像参照</span>
+        </div>
+      </div>
+      <p class="train-meta">
+        経由例：舞浜 →（JR京葉線）→ 東京 →（JR東海道線・横須賀線等）→ 横浜 →（相鉄本線）→ 鶴ヶ峰（または新木場・大崎・相鉄新横浜線経由）<br>
+        ※詳細な発着時刻・乗り換え案内は下の検索結果一覧画像（タップで拡大）をご確認ください。
       </p>
+
+      <div class="train-media-box">
+        <div class="train-media-label">
+          <span>📋 検索結果一覧（舞浜 → 鶴ヶ峰）</span>
+          <span>🔍 タップで拡大</span>
+        </div>
+        <div class="train-schedule-img" onclick="openLightbox('鶴ケ峰.png', '🚃 舞浜 → 鶴ヶ峰 終電一覧')">
+          <img src="鶴ケ峰.png" alt="舞浜から鶴ヶ峰への電車時刻表">
+        </div>
+
+        <div class="qr-row">
+          <div class="qr-thumb" onclick="openLightbox('鶴ヶ峰_QR.png', '📱 鶴ヶ峰駅方面 NAVITIME QRコード')">
+            <img src="鶴ヶ峰_QR.png" alt="鶴ヶ峰駅方面 QRコード">
+          </div>
+          <div class="qr-desc">
+            <strong>📱 読み取り用QRコード</strong>
+            カメラで読み取るとNAVITIMEの「12/15 舞浜→鶴ヶ峰（終電）」ページがそのまま開きます。（タップで拡大）
+          </div>
+        </div>
+      </div>
+
+      <a class="navitime-btn" href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E8%88%9E%E6%B5%9C&orvStationCode=00007988&dnvStationName=%E9%B6%B4%E3%82%B1%E5%B3%B0&dnvStationCode=00006377&thr1StationName=&thr1StationCode=&thr2StationName=&thr2StationCode=&thr3StationName=&thr3StationCode=&year=2026&month=12&day=15&hour=10&minute=51&basis=3&freePass=0&sort=4&wspeed=100&airplane=1&sprexprs=1&utrexprs=1&othexprs=1&mtrplbus=1&intercitybus=1&ferry=1" target="_blank" rel="noopener noreferrer">
+        🚆 NAVITIMEで12/15の終電を開く（鶴ヶ峰駅）
+      </a>
     </div>
 
   </div>
